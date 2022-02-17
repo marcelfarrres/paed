@@ -1,4 +1,6 @@
 import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 
 public class Main {
 
@@ -29,23 +31,24 @@ public class Main {
     }
 
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
 
 
-
+        BufferedReader reader =new BufferedReader(new InputStreamReader(System.in));
         int main_menu_option = 0;
         char followers_menu_option = 'p';
 
 
-        while(main_menu_option != 5){
+
+        while(main_menu_option != 5) {
             printMainMenu();
-            main_menu_option = (int) System.in.read();
-            switch(main_menu_option){
+            main_menu_option = Integer.parseInt(reader.readLine());
+            switch (main_menu_option) {
                 case 1:
-                    while(followers_menu_option != 'E'){
+                    while (followers_menu_option != 'E') {
                         printFollowersMenu();
-                        followers_menu_option = (char) System.in.read();
-                        switch (followers_menu_option){
+                        followers_menu_option = (char)reader.read();
+                        switch (followers_menu_option) {
                             case 'A':
                                 //code
                                 break;
@@ -77,8 +80,7 @@ public class Main {
             }
 
         }
-        printFollowersMenu();
     }
 
 }
-}
+
