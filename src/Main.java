@@ -1,0 +1,84 @@
+import java.io.IOException;
+
+public class Main {
+
+    public static void printMainMenu(){
+        System.out.print(".* LinkedTree *.");
+        System.out.println(" ");
+        System.out.println("1. Followers (Graphs)");
+        System.out.println("2. TO BE SPECIFIED");
+        System.out.println("3. TO BE SPECIFIED");
+        System.out.println("4. TO BE SPECIFIED");
+        System.out.println(" ");
+        System.out.println("5. Exit");
+        System.out.println(" ");
+        System.out.println("Choose an option:");
+
+
+    }
+
+    public static void printFollowersMenu(){
+        System.out.println("\tA. Explore the network");
+        System.out.println("\tB. Suggest users");
+        System.out.println("\tC. Contextualize drama");
+        System.out.println("\tD. Networking");
+        System.out.println(" ");
+        System.out.println("\tE. Go back");
+        System.out.println(" ");
+        System.out.println("\tWhat functionality do you want to run?");
+    }
+
+
+    public static void main(String[] args) {
+
+
+
+        int main_menu_option = 0;
+        char followers_menu_option = 'p';
+
+
+        while(main_menu_option != 5){
+            printMainMenu();
+            main_menu_option = (int) System.in.read();
+            switch(main_menu_option){
+                case 1:
+                    while(followers_menu_option != 'E'){
+                        printFollowersMenu();
+                        followers_menu_option = (char) System.in.read();
+                        switch (followers_menu_option){
+                            case 'A':
+                                //code
+                                break;
+                            case 'B':
+                                //code
+                                break;
+                            case 'C':
+                                //code
+                                break;
+                            case 'D':
+                                //code
+                                break;
+
+                        }
+                    }
+
+                    break;
+                case 2:
+                    //code
+                    break;
+                case 3:
+                    //code
+                    break;
+                case 4:
+                    //code
+                    break;
+
+
+            }
+
+        }
+        printFollowersMenu();
+    }
+
+}
+}
