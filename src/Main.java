@@ -1,6 +1,8 @@
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.util.LinkedList;
+import java.util.List;
 
 public class Main {
 
@@ -39,6 +41,11 @@ public class Main {
         char followers_menu_option = 'p';
 
 
+
+        String[] interests ={ "Intersest1", "Interest2", "Intersest3", "Interest4", "Intersest5" };
+        Node_M firstNode = new Node_M (1, "NameNode", "aliasNode", interests);
+
+        System.out.println(firstNode.getId());
 
         while(main_menu_option != 5) {
             printMainMenu();
