@@ -15,10 +15,12 @@ public class Node_M {
         this.name = name;
         this.alias = alias;
         this.interest = interest;
+
+
     }
 
     //setter
-    public void setNewNode(Edge_M connection, int index)
+    public void setNewEdge(Edge_M connection, int index)
     {
         this.list_edges.set(index, connection);
     }

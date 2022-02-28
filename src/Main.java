@@ -1,6 +1,9 @@
+import org.w3c.dom.Node;
+
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -33,19 +36,30 @@ public class Main {
     }
 
 
+
+
     public static void main(String[] args) throws IOException {
 
-
+        //variables
         BufferedReader reader =new BufferedReader(new InputStreamReader(System.in));
         int main_menu_option = 0;
         char followers_menu_option = 'p';
 
 
 
-        String[] interests ={ "Intersest1", "Interest2", "Intersest3", "Interest4", "Intersest5" };
-        Node_M firstNode = new Node_M (1, "NameNode", "aliasNode", interests);
+        System.out.println();
 
-        System.out.println(firstNode.getId());
+        List<Node_M> listNodes = new ArrayList<>();
+        String[] interests ={ "Intersest1", "Interest2", "Intersest3", "Interest4", "Intersest5" };
+        Node_M firstNode = new Node_M (1, "NameNode1", "aliasNode1", interests);
+        Node_M secondNode = new Node_M (2, "NameNode2", "aliasNode2", interests);
+        listNodes.add(firstNode);
+        listNodes.add(secondNode);
+
+
+        System.out.println(listNodes.get(0).getName());
+
+        Edge_M firstEdge = new Edge_M();
 
         while(main_menu_option != 5) {
             printMainMenu();

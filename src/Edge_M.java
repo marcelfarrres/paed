@@ -16,5 +16,30 @@ public class Edge_M {
         this.interactions = interactions;
     }
 
-    // standard getters and setters
+    //setter
+    public void setFollowing(Node_M aux){
+        this.following = aux;
+    }
+
+    public void setInteractions(int interactions) {
+        this.interactions = interactions;
+    }
+
+    public void setTimestamp(int timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    //getter
+
+    public int getInteractions() {
+        return interactions;
+    }
+
+    public int getTimestamp() {
+        return timestamp;
+    }
+
+    public Node_M getFollowing() {
+        return following;
+    }
 }
