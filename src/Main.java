@@ -38,6 +38,7 @@ public class Main {
 
 
 
+
     public static void main(String[] args) throws IOException {
 
         //variables
@@ -55,11 +56,18 @@ public class Main {
         Node_M secondNode = new Node_M (2, "NameNode2", "aliasNode2", interests);
         listNodes.add(firstNode);
         listNodes.add(secondNode);
+        listNodes.get(0).setInterest("alberto",1);
 
 
-        System.out.println(listNodes.get(0).getName());
 
-        Edge_M firstEdge = new Edge_M();
+        System.out.println(listNodes.get(0).getOneInterest(1));
+        System.out.println(listNodes.get(1).getOneInterest(1));
+
+        Edge_M edge12 = new Edge_M( secondNode, 68, 68);
+
+        firstNode.setNewEdge(edge12, 0);
+        System.out.println(firstNode.getNameEdge(0));
+
 
         while(main_menu_option != 5) {
             printMainMenu();
