@@ -36,7 +36,13 @@ public class Main {
     }
 
 
-
+    public static String removeLastCharacter(String str) {
+        String result = null;
+        if ((str != null) && (str.length() > 0)) {
+            result = str.substring(0, str.length() - 1);
+        }
+        return result;
+    }
 
 
     public static void main(String[] args) throws IOException {
@@ -79,6 +85,11 @@ public class Main {
 
                 interests = uis[3].split(",");
 
+                //we remove the extra space we added before to avoid errors
+                if(interests[interests.length - 1].charAt(interests[interests.length - 1].length()-1) == ' '){
+                    interests[interests.length - 1] = removeLastCharacter(interests[interests.length - 1]);
+                }
+
                 System.out.print(uis[0] + ", " + uis[1] + ", " + uis[2] + ", ");
                 if(interests.length > 1){
                     System.out.print("INTERESTS: ");
@@ -87,6 +98,43 @@ public class Main {
                 System.out.println(" ");
 
             }
+
+            //lets read the interations now
+
+            index_loop = in.readLine();
+            try{
+                numUsers = Integer.parseInt(index_loop);
+                System.out.println(numUsers);
+            }
+            catch (NumberFormatException ex){
+                ex.printStackTrace();
+            }
+            
+            int[] interactions = new int[4];
+            for (int i = 0; i < numUsers; i++) {
+
+                //we scan a user and all his info separated by ";"
+                //we add a "space" of each line to avoid errors when reading the file
+                str = in.readLine() + " ";
+                //uis = User Info Separated
+                uis = str.split(";");
+
+                //we remove the extra space we added before to avoid errors
+                if(uis[uis.length - 1].charAt(uis[uis.length - 1].length()-1) == ' '){
+                    uis[uis.length - 1] = removeLastCharacter(uis[uis.length - 1]);
+                }
+                
+                for(int o = 0; o < uis.length; o++){
+                    interactions[o] = Integer.parseInt(uis[o]);
+                }
+
+                System.out.print(interactions[0] + ", " + interactions[1] + ", " + interactions[2] + ", " + interactions[3] + "\n");
+
+               
+
+            }
+
+
             in.close();
 
         } catch (IOException e) {
