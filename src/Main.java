@@ -1,10 +1,10 @@
-import org.w3c.dom.Node;
 
+
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 
 public class Main {
@@ -45,6 +45,53 @@ public class Main {
         BufferedReader reader =new BufferedReader(new InputStreamReader(System.in));
         int main_menu_option = 0;
         char followers_menu_option = 'p';
+
+        //read values from the text file
+        try {
+            BufferedReader in = new BufferedReader( new FileReader("C:\\Users\\marce\\Desktop\\FileXs.txt"));
+
+            //we define a variable to store the info of a user all in the same String
+            String str;
+            int numUsers = 0;
+            //read the number of users and pass to "int"
+            String index_loop = in.readLine();
+            try{
+                numUsers = Integer.parseInt(index_loop);
+                System.out.println(numUsers);
+            }
+            catch (NumberFormatException ex){
+                ex.printStackTrace();
+            }
+            //we define an array of strings to store the all the user info provided
+            //uis = User Info Separated
+            String[] uis;
+
+            //we define an array of string to store the interests of a single user
+            String[] interests;
+
+            for (int i = 0; i < numUsers; i++) {
+
+                //we scan a user and all his info separated by ";"
+                //we add a "space" of each line to avoid errors when reading the file
+                str = in.readLine() + " ";
+                //uis = User Info Separated
+                uis = str.split(";");
+
+                interests = uis[3].split(",");
+
+                System.out.print(uis[0] + ", " + uis[1] + ", " + uis[2] + ", ");
+                if(interests.length > 1){
+                    System.out.print("INTERESTS: ");
+                }
+                for (String interest : interests) System.out.print(interest + ", ");
+                System.out.println(" ");
+
+            }
+            in.close();
+
+        } catch (IOException e) {
+            System.out.println("File Read Error");
+        }
 
 
 
