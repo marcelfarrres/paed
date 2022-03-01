@@ -35,7 +35,6 @@ public class Main {
         System.out.println("\tWhat functionality do you want to run?");
     }
 
-
     public static String removeLastCharacter(String str) {
         String result = null;
         if ((str != null) && (str.length() > 0)) {
@@ -52,6 +51,9 @@ public class Main {
         int main_menu_option = 0;
         char followers_menu_option = 'p';
 
+        //nodes list declaration
+        List<Node_M> listNodes = new ArrayList<>();
+
         //read values from the text file
         try {
             BufferedReader in = new BufferedReader( new FileReader("C:\\Users\\marce\\Desktop\\FileXs.txt"));
@@ -63,7 +65,7 @@ public class Main {
             String index_loop = in.readLine();
             try{
                 numUsers = Integer.parseInt(index_loop);
-                System.out.println(numUsers);
+                //System.out.println(numUsers);
             }
             catch (NumberFormatException ex){
                 ex.printStackTrace();
@@ -90,21 +92,29 @@ public class Main {
                     interests[interests.length - 1] = removeLastCharacter(interests[interests.length - 1]);
                 }
 
+                //we introduce the info created into a new node inside the list of nodes
+
+                listNodes.add(new Node_M( Integer.parseInt(uis[0]), uis[1], uis[2], interests));
+
+
+                /*
                 System.out.print(uis[0] + ", " + uis[1] + ", " + uis[2] + ", ");
                 if(interests.length > 1){
                     System.out.print("INTERESTS: ");
                 }
                 for (String interest : interests) System.out.print(interest + ", ");
                 System.out.println(" ");
-
+                */ //printing the input data
             }
+            //printing the nodes and first interst
+            for(Node_M sn : listNodes) System.out.println(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias() + ", " + sn.getOneInterest(0));
 
-            //lets read the interations now
+            //lets read the interations now -------------------------------------------------------------------------------------------
 
             index_loop = in.readLine();
             try{
                 numUsers = Integer.parseInt(index_loop);
-                System.out.println(numUsers);
+                //System.out.println(numUsers);
             }
             catch (NumberFormatException ex){
                 ex.printStackTrace();
@@ -128,8 +138,9 @@ public class Main {
                     interactions[o] = Integer.parseInt(uis[o]);
                 }
 
+                /*
                 System.out.print(interactions[0] + ", " + interactions[1] + ", " + interactions[2] + ", " + interactions[3] + "\n");
-
+                */ //printing the input data
                
 
             }
@@ -145,18 +156,19 @@ public class Main {
 
         System.out.println();
 
-        List<Node_M> listNodes = new ArrayList<>();
-        String[] interests ={ "Intersest1", "Interest2", "Intersest3", "Interest4", "Intersest5" };
-        Node_M firstNode = new Node_M (1, "NameNode1", "aliasNode1", interests);
-        Node_M secondNode = new Node_M (2, "NameNode2", "aliasNode2", interests);
-        listNodes.add(firstNode);
-        listNodes.add(secondNode);
-        listNodes.get(0).setInterest("alberto",1);
+        List<Node_M> listNodes_try = new ArrayList<>();
+        String[] interests_try ={ "Intersest1", "Interest2", "Intersest3", "Interest4", "Intersest5" };
+        Node_M firstNode = new Node_M (1, "NameNode1", "aliasNode1", interests_try);
+        Node_M secondNode = new Node_M (2, "NameNode2", "aliasNode2", interests_try);
+        listNodes_try.add(firstNode);
+        listNodes_try.add(secondNode);
+        listNodes_try.add(new Node_M(3, "NameNode3", "aliasNode3", interests_try));
+        listNodes_try.get(0).setInterest("alberto",1);
 
 
 
-        System.out.println(listNodes.get(0).getOneInterest(1));
-        System.out.println(listNodes.get(1).getOneInterest(1));
+        System.out.println(listNodes_try.get(0).getOneInterest(1));
+        System.out.println(listNodes_try.get(1).getOneInterest(1));
 
         Edge_M edge12 = new Edge_M( secondNode, 68, 68);
 
