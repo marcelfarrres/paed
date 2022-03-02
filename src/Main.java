@@ -4,9 +4,8 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
+
 
 public class Main {
 
@@ -52,7 +51,7 @@ public class Main {
         char followers_menu_option = 'p';
 
         //nodes list declaration
-        HashMap<String, Node_M> listNodes = new HashMap<String, Node_M>();
+        HashMap<String, Node_M> listNodes = new HashMap<>();
 
 
 
