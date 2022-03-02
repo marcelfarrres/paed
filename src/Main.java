@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class Main {
@@ -43,7 +44,6 @@ public class Main {
         return result;
     }
 
-
     public static void main(String[] args) throws IOException {
 
         //variables
@@ -52,7 +52,9 @@ public class Main {
         char followers_menu_option = 'p';
 
         //nodes list declaration
-        List<Node_M> listNodes = new ArrayList<>();
+        HashMap<String, Node_M> listNodes = new HashMap<String, Node_M>();
+
+
 
         //read values from the text file
         try {
@@ -94,7 +96,7 @@ public class Main {
 
                 //we introduce the info created into a new node inside the list of nodes
 
-                listNodes.add(new Node_M( Integer.parseInt(uis[0]), uis[1], uis[2], interests));
+                listNodes.put(uis[0], new Node_M( Integer.parseInt(uis[0]), uis[1], uis[2], interests));
 
 
                 /*
@@ -107,7 +109,7 @@ public class Main {
                 */ //printing the input data
             }
             //printing the nodes and first interst
-            for(Node_M sn : listNodes) System.out.println(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias() + ", " + sn.getOneInterest(0));
+            for(Node_M sn : listNodes.values()) System.out.println(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias() + ", " + sn.getOneInterest(0));
 
             //lets read the interations now -------------------------------------------------------------------------------------------
 
@@ -133,10 +135,16 @@ public class Main {
                 if(uis[uis.length - 1].charAt(uis[uis.length - 1].length()-1) == ' '){
                     uis[uis.length - 1] = removeLastCharacter(uis[uis.length - 1]);
                 }
-                
+
+                //transform the string to ints as they are all numbers
                 for(int o = 0; o < uis.length; o++){
                     interactions[o] = Integer.parseInt(uis[o]);
                 }
+
+                //store the interaction into Edges
+                listNodes.get(uis[0]).setNewEdge(new Edge_M( listNodes.get(uis[1]) , interactions[2], interactions[3]) );
+
+
 
                 /*
                 System.out.print(interactions[0] + ", " + interactions[1] + ", " + interactions[2] + ", " + interactions[3] + "\n");
@@ -172,7 +180,7 @@ public class Main {
 
         Edge_M edge12 = new Edge_M( secondNode, 68, 68);
 
-        firstNode.setNewEdge(edge12, 0);
+        firstNode.setNewEdge(edge12);
         System.out.println(firstNode.getNameEdge(0));
 
 

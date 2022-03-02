@@ -21,9 +21,9 @@ public class Node_M {
     }
 
     //setter
-    public void setNewEdge(Edge_M connection, int index)
+    public void setNewEdge(Edge_M connection)
     {
-        this.list_edges.add(index, connection);
+        this.list_edges.add(connection);
     }
 
     public void setInterest(String aux, int index){
