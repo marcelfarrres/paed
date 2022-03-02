@@ -109,7 +109,7 @@ public class Main {
                 */ //printing the input data
             }
             //printing the nodes and first interst
-            for(Node_M sn : listNodes.values()) System.out.println(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias() + ", " + sn.getOneInterest(0));
+            //for(Node_M sn : listNodes.values()) System.out.println(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias() + ", " + sn.getOneInterest(0));
 
             //lets read the interations now -------------------------------------------------------------------------------------------
 
@@ -160,28 +160,17 @@ public class Main {
             System.out.println("File Read Error");
         }
 
+        //print the Nodes and the Edges
+        for(Node_M sn : listNodes.values()) {
+            System.out.print(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias());
+            for(String interest : sn.getInterests()) System.out.print(", " + interest);
+            System.out.print("\n    Following:");
+            for(Edge_M interaction : sn.getEdges()) System.out.print(" " + interaction.getFollowing().getName());
+            System.out.println("\n");
 
+        }
 
         System.out.println();
-
-        List<Node_M> listNodes_try = new ArrayList<>();
-        String[] interests_try ={ "Intersest1", "Interest2", "Intersest3", "Interest4", "Intersest5" };
-        Node_M firstNode = new Node_M (1, "NameNode1", "aliasNode1", interests_try);
-        Node_M secondNode = new Node_M (2, "NameNode2", "aliasNode2", interests_try);
-        listNodes_try.add(firstNode);
-        listNodes_try.add(secondNode);
-        listNodes_try.add(new Node_M(3, "NameNode3", "aliasNode3", interests_try));
-        listNodes_try.get(0).setInterest("alberto",1);
-
-
-
-        System.out.println(listNodes_try.get(0).getOneInterest(1));
-        System.out.println(listNodes_try.get(1).getOneInterest(1));
-
-        Edge_M edge12 = new Edge_M( secondNode, 68, 68);
-
-        firstNode.setNewEdge(edge12);
-        System.out.println(firstNode.getNameEdge(0));
 
 
         while(main_menu_option != 5) {
