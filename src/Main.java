@@ -57,7 +57,7 @@ public class Main {
 
         //read values from the text file
         try {
-            BufferedReader in = new BufferedReader( new FileReader("C:\\Users\\marce\\Desktop\\FileXs.txt"));
+            BufferedReader in = new BufferedReader( new FileReader("C:\\Users\\marce\\Desktop\\FileL.txt"));
 
             //we define a variable to store the info of a user all in the same String
             String str;
@@ -143,12 +143,9 @@ public class Main {
                 //store the interaction into Edges
                 listNodes.get(uis[0]).setNewEdge(new Edge_M( listNodes.get(uis[1]) , interactions[2], interactions[3]) );
 
-
-
                 /*
                 System.out.print(interactions[0] + ", " + interactions[1] + ", " + interactions[2] + ", " + interactions[3] + "\n");
                 */ //printing the input data
-               
 
             }
 
