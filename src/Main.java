@@ -1,5 +1,3 @@
-
-
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedReader;
@@ -7,6 +5,7 @@ import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Scanner;
 
 
 public class Main {
@@ -86,47 +85,8 @@ public class Main {
         }
     }
 
-    //DFS algorithms to find a value
-    public static void DFS_value(Node_M node, String name) {
-        //set the Node to visited using the id of itself in the array Visited
-        if(visited[node.getId()] == true){
+    public static void showMostFollow(){
 
-        }else{
-            //set the node to visited
-            visited[node.getId()] = true;
-            //print the node
-            System.out.print(node.getId() + ") " + node.getName() + " Follows: ");
-
-            //if the value name is equal we stop and say we found
-            if(node.getName() == name){
-                System.out.println("FOUNDED: " + node.getName() + "\n" );
-
-            }else{
-                //print the connections nodes
-                for(Edge_M edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
-                System.out.print("\n");
-                //for each relation we check if it has been visited, and we call recursion
-                for(Edge_M edge :node.getEdges() ){
-                    if(visited[edge.getFollowing().getId()] == true){
-
-                    }else{
-                        DFS_value(edge.getFollowing(), name);
-                    }
-                }
-            }
-
-
-        }
-    }
-
-    public static void DFS_notConnected_value(String name){
-
-        for (Map.Entry<String, Node_M> entry : listNodes.entrySet()){
-            if(visited[entry.getValue().getId()] == false) {
-                System.out.println("\nNew Circle found:");
-                DFS_value(entry.getValue(), name);
-            }
-        }
     }
 
     public static void main(String[] args) throws IOException {
@@ -237,26 +197,21 @@ public class Main {
         }
 
         System.out.println();
+        Scanner scanner = new Scanner(System.in);
 
 
-
-        //print the DFS algorithm
-        //DFS_notConnected();
-
-        DFS_notConnected_value("Pablo Conroy");
-
-
-        while(main_menu_option != 5) {
+        do {
             printMainMenu();
             main_menu_option = Integer.parseInt(reader.readLine());
             switch (main_menu_option) {
                 case 1:
-                    while (followers_menu_option != 'E') {
+                    do {
                         printFollowersMenu();
-                        followers_menu_option = (char)reader.read();
+                        followers_menu_option = scanner.next().charAt(0);
                         switch (followers_menu_option) {
                             case 'A':
-                                //code
+                                System.out.println("\tThe user who follows the most accounts is:");
+                                showMostFollow();
                                 break;
                             case 'B':
                                 //code
@@ -269,7 +224,7 @@ public class Main {
                                 break;
 
                         }
-                    }
+                    }while (followers_menu_option != 'E');
 
                     break;
                 case 2:
@@ -285,7 +240,7 @@ public class Main {
 
             }
 
-        }
+        }while(main_menu_option != 5);
     }
 
 }
