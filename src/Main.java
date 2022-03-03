@@ -4,11 +4,15 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Iterator;
+import java.util.Map;
 
 
 public class Main {
+
+    //constant filename
+    public static final String FILE_NAME = "FileXs";
 
     public static void printMainMenu(){
         System.out.print(".* LinkedTree *.");
@@ -44,19 +48,41 @@ public class Main {
         return result;
     }
 
-    // DFS algorithm
+    //declaration of the array and hashmap
+    public static boolean[] visited;
+    public static Map<String, Node_M> listNodes = new HashMap<>();
 
-    private boolean visited[];
+    //DFS algorithms
+    public static void DFS(Node_M node) {
+        //set the Node to visited using the id of itself in the array Visited
+        if(visited[node.getId()] == true){
 
-    void DFS(Node_M Node_working) {
-        visited[Node_working.getId()] = true;
-        System.out.println(Node_working.getName() + ": " + Node_working.getAlias());
+        }else{
+            //set the node to visited
+            visited[node.getId()] = true;
+            //print the node
+            System.out.print(node.getId() + ") " + node.getName() + " Follows: ");
+            //print the connections nodes
+            for(Edge_M edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
+            System.out.print("\n");
+            //for each relation we check if it has been visited, and we call recursion
+            for(Edge_M edge :node.getEdges() ){
+                if(visited[edge.getFollowing().getId()] == true){
 
-        Iterator<Integer> ite = adjLists[vertex].listIterator();
-        while (ite.hasNext()) {
-            int adj = ite.next();
-            if (!visited[adj])
-                DFS(adj);
+                }else{
+                    DFS(edge.getFollowing() );
+                }
+            }
+        }
+    }
+
+    public static void DFS_notConnected(){
+
+        for (Map.Entry<String, Node_M> entry : listNodes.entrySet()){
+            if(visited[entry.getValue().getId()] == false) {
+                System.out.println("\nNew Circle found:");
+                DFS(entry.getValue());
+            }
         }
     }
 
@@ -67,27 +93,24 @@ public class Main {
         int main_menu_option = 0;
         char followers_menu_option = 'p';
 
-        //nodes list declaration
-        HashMap<String, Node_M> listNodes = new HashMap<>();
-
 
 
         //read values from the text file
         try {
-            BufferedReader in = new BufferedReader( new FileReader("C:\\Users\\marce\\Desktop\\FileL.txt"));
+            BufferedReader in = new BufferedReader( new FileReader("C:\\Users\\marce\\Desktop\\"+ FILE_NAME +".txt"));
 
             //we define a variable to store the info of a user all in the same String
             String str;
             int numUsers = 0;
+
             //read the number of users and pass to "int"
             String index_loop = in.readLine();
-            try{
-                numUsers = Integer.parseInt(index_loop);
-                //System.out.println(numUsers);
-            }
-            catch (NumberFormatException ex){
-                ex.printStackTrace();
-            }
+
+            numUsers = Integer.parseInt(index_loop);
+
+            //We want to improve the visited list-------------------------------------------------to dont use that many space
+            visited = new boolean[10000];
+            Arrays.fill(visited, Boolean.FALSE);
             //we define an array of strings to store the all the user info provided
             //uis = User Info Separated
             String[] uis;
@@ -130,13 +153,9 @@ public class Main {
             //lets read the interations now -------------------------------------------------------------------------------------------
 
             index_loop = in.readLine();
-            try{
-                numUsers = Integer.parseInt(index_loop);
+
+            numUsers = Integer.parseInt(index_loop);
                 //System.out.println(numUsers);
-            }
-            catch (NumberFormatException ex){
-                ex.printStackTrace();
-            }
             
             int[] interactions = new int[4];
             for (int i = 0; i < numUsers; i++) {
@@ -173,6 +192,8 @@ public class Main {
             System.out.println("File Read Error");
         }
 
+
+
         //print the Nodes and the Edges
         for(Node_M sn : listNodes.values()) {
             System.out.print(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias());
@@ -185,6 +206,10 @@ public class Main {
 
         System.out.println();
 
+
+
+        //print the DFS algorithm
+        DFS_notConnected();
 
         while(main_menu_option != 5) {
             printMainMenu();
