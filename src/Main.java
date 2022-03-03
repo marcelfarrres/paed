@@ -86,6 +86,49 @@ public class Main {
         }
     }
 
+    //DFS algorithms to find a value
+    public static void DFS_value(Node_M node, String name) {
+        //set the Node to visited using the id of itself in the array Visited
+        if(visited[node.getId()] == true){
+
+        }else{
+            //set the node to visited
+            visited[node.getId()] = true;
+            //print the node
+            System.out.print(node.getId() + ") " + node.getName() + " Follows: ");
+
+            //if the value name is equal we stop and say we found
+            if(node.getName() == name){
+                System.out.println("FOUNDED: " + node.getName() + "\n" );
+
+            }else{
+                //print the connections nodes
+                for(Edge_M edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
+                System.out.print("\n");
+                //for each relation we check if it has been visited, and we call recursion
+                for(Edge_M edge :node.getEdges() ){
+                    if(visited[edge.getFollowing().getId()] == true){
+
+                    }else{
+                        DFS_value(edge.getFollowing(), name);
+                    }
+                }
+            }
+
+
+        }
+    }
+
+    public static void DFS_notConnected_value(String name){
+
+        for (Map.Entry<String, Node_M> entry : listNodes.entrySet()){
+            if(visited[entry.getValue().getId()] == false) {
+                System.out.println("\nNew Circle found:");
+                DFS_value(entry.getValue(), name);
+            }
+        }
+    }
+
     public static void main(String[] args) throws IOException {
 
         //variables
@@ -138,17 +181,8 @@ public class Main {
                 listNodes.put(uis[0], new Node_M( Integer.parseInt(uis[0]), uis[1], uis[2], interests));
 
 
-                /*
-                System.out.print(uis[0] + ", " + uis[1] + ", " + uis[2] + ", ");
-                if(interests.length > 1){
-                    System.out.print("INTERESTS: ");
-                }
-                for (String interest : interests) System.out.print(interest + ", ");
-                System.out.println(" ");
-                */ //printing the input data
+
             }
-            //printing the nodes and first interst
-            //for(Node_M sn : listNodes.values()) System.out.println(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias() + ", " + sn.getOneInterest(0));
 
             //lets read the interations now -------------------------------------------------------------------------------------------
 
@@ -179,9 +213,7 @@ public class Main {
                 //store the interaction into Edges
                 listNodes.get(uis[0]).setNewEdge(new Edge_M( listNodes.get(uis[1]) , interactions[2], interactions[3]) );
 
-                /*
-                System.out.print(interactions[0] + ", " + interactions[1] + ", " + interactions[2] + ", " + interactions[3] + "\n");
-                */ //printing the input data
+
 
             }
 
@@ -209,7 +241,10 @@ public class Main {
 
 
         //print the DFS algorithm
-        DFS_notConnected();
+        //DFS_notConnected();
+
+        DFS_notConnected_value("Pablo Conroy");
+
 
         while(main_menu_option != 5) {
             printMainMenu();
