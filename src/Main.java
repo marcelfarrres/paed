@@ -2,10 +2,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 
 public class Main {
@@ -17,7 +14,7 @@ public class Main {
         System.out.print(".* LinkedTree *.");
         System.out.println(" ");
         System.out.println("1. Followers (Graphs)");
-        System.out.println("2. TO BE SPECIFIED");
+        System.out.println("2.  Feed (Trees)");
         System.out.println("3. TO BE SPECIFIED");
         System.out.println("4. TO BE SPECIFIED");
         System.out.println(" ");
@@ -32,10 +29,18 @@ public class Main {
         System.out.println("\tA. Explore the network");
         System.out.println("\tB. Suggest users");
         System.out.println("\tC. Contextualize drama");
-        System.out.println("\tD. Networking");
-        System.out.println(" ");
-        System.out.println("\tE. Go back");
-        System.out.println(" ");
+        System.out.println("\tD. Networking\n");
+        System.out.println("\tE. Go back\n");
+        System.out.println("\tWhat functionality do you want to run?");
+    }
+
+    public static void printFeedMenu(){
+        System.out.println("\tA. Add algorithm");
+        System.out.println("\tB. Remove algorithm");
+        System.out.println("\tC. List algorithms");
+        System.out.println("\tD. Search by timestamp (exact)");
+        System.out.println("\tE. Search by timestamp (range)\n");
+        System.out.println("\tF. Go back\n");
         System.out.println("\tWhat functionality do you want to run?");
     }
 
@@ -91,20 +96,29 @@ public class Main {
 
     //BFS algorithm------------------------------------------------------------------------------------------------------
 
-    public static void BFS(Node_M node, int index) {
+    void BFS(int s) {
 
-        //we check if the node has a succesor
-        if(!visited[node.getOneEdge(index).getFollowing().getId()] && index < node.getEdges().size() ){
-            visited[node.getOneEdge(index).getFollowing().getId()] = true;
-            BFS(node, index + 1 );
-        }else if(visited[node.getOneEdge(index).getFollowing().getId()] && index < node.getEdges().size() ){
-            BFS(node, index + 1 );
-        }else if(){
+        boolean visited[] = new boolean[];
 
+        LinkedList<Integer> queue = new LinkedList();
+
+        visited[s] = true;
+        queue.add(s);
+
+        while (queue.size() != 0) {
+            s = queue.poll();
+            System.out.print(s + " ");
+
+            Iterator<Integer> i = adj[s].listIterator();
+            while (i.hasNext()) {
+                int n = i.next();
+                if (!visited[n]) {
+                    visited[n] = true;
+                    queue.add(n);
+                }
+            }
         }
-
     }
-
 
     public static void showMostFollow(){
 
