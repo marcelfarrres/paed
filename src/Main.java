@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Main {
 
     //constant filename
-    public static final String FILE_NAME = "FileXs";
+    public static final String FILE_NAME = "FileL";
 
     public static void printMainMenu(){
         System.out.print(".* LinkedTree *.");
@@ -51,12 +51,11 @@ public class Main {
     public static boolean[] visited;
     public static Map<String, Node_M> listNodes = new HashMap<>();
 
-    //DFS algorithms
+    //DFS algorithms---------------------------------------------------------------------------------------------------------
     public static void DFS(Node_M node) {
         //set the Node to visited using the id of itself in the array Visited
-        if(visited[node.getId()] == true){
+        if(!visited[node.getId()] ){
 
-        }else{
             //set the node to visited
             visited[node.getId()] = true;
             //print the node
@@ -66,9 +65,7 @@ public class Main {
             System.out.print("\n");
             //for each relation we check if it has been visited, and we call recursion
             for(Edge_M edge :node.getEdges() ){
-                if(visited[edge.getFollowing().getId()] == true){
-
-                }else{
+                if(!visited[edge.getFollowing().getId()]){
                     DFS(edge.getFollowing() );
                 }
             }
@@ -76,14 +73,36 @@ public class Main {
     }
 
     public static void DFS_notConnected(){
-
         for (Map.Entry<String, Node_M> entry : listNodes.entrySet()){
-            if(visited[entry.getValue().getId()] == false) {
+            if(!visited[entry.getValue().getId()]) {
                 System.out.println("\nNew Circle found:");
                 DFS(entry.getValue());
             }
         }
     }
+    public static void printNode(Node_M node){
+        //print the node
+        System.out.print(node.getId() + ") " + node.getName() + " Follows: ");
+        //print the connections nodes
+        for(Edge_M edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
+        System.out.print("\n");
+
+    }
+
+    //BFS algorithm------------------------------------------------------------------------------------------------------
+
+    public static void BFS(Node_M node, int index) {
+
+        //we check if the node has a succesor
+        if(!visited[node.getOneEdge(index).getFollowing().getId()] && index < node.getEdges().size() ){
+            visited[node.getOneEdge(index).getFollowing().getId()] = true;
+            BFS(node, index + 1 );
+        }else if(visited[node.getOneEdge(index).getFollowing().getId()] && index < node.getEdges().size() ){
+            BFS(node, index + 1 );
+        }else if()
+
+    }
+
 
     public static void showMostFollow(){
 
