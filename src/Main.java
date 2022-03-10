@@ -99,7 +99,9 @@ public class Main {
             BFS(node, index + 1 );
         }else if(visited[node.getOneEdge(index).getFollowing().getId()] && index < node.getEdges().size() ){
             BFS(node, index + 1 );
-        }else if()
+        }else if(){
+
+        }
 
     }
 
@@ -114,6 +116,7 @@ public class Main {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         int main_menu_option = 0;
         char followers_menu_option = 'p';
+        char feed_menu_option = 'p';
 
 
 
@@ -247,7 +250,27 @@ public class Main {
 
                     break;
                 case 2:
-                    //code
+                    do {
+                        printFeedMenu();
+                        feed_menu_option = scanner.next().charAt(0);
+                        switch (followers_menu_option) {
+                            case 'A':
+
+                                break;
+                            case 'B':
+                                //code
+                                break;
+                            case 'C':
+                                //code
+                                break;
+                            case 'D':
+                                //code
+                                break;
+                            case 'E':
+                                break;
+
+                        }
+                    }while (feed_menu_option != 'F');
                     break;
                 case 3:
                     //code
