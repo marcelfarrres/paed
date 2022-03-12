@@ -1,8 +1,9 @@
+import java.io.IOException;
 import java.util.*;
 
 public class Graph {
 
-    //declaration of the array and hashmap
+    //declaration of the array visites and the list of nodes
     private boolean[] visited;
     private Node_M[] listNodes;
 
@@ -13,6 +14,8 @@ public class Graph {
         //inside the graph set the visited to FALSE
         this.visited = new boolean[maximun];
         Arrays.fill(visited, Boolean.FALSE);
+
+        //inside the list
 
         //initialize the list of nodes
         this.listNodes =new Node_M[maximun];
@@ -26,11 +29,14 @@ public class Graph {
     }
 
     //insert an edge function
+    public void putEdge(int id, Node_M following, int timestamp, int interactions){
+        this.listNodes[id].setNewEdge(new Edge_M(following, timestamp, interactions));
+    }
 
 
 
     //DFS algorithms---------------------------------------------------------------------------------------------------------
-    public static void DFS(Node_M node) {
+    public void DFS(Node_M node) {
         //set the Node to visited using the id of itself in the array Visited
         if(!visited[node.getId()] ){
 
@@ -50,11 +56,11 @@ public class Graph {
         }
     }
 
-    public static void DFS_notConnected(){
-        for (Map.Entry<String, Node_M> entry : listNodes.entrySet()){
-            if(!visited[entry.getValue().getId()]) {
+    public void DFS_notConnected(){
+        for (Node_M node : listNodes){
+            if(!visited[node.getId()]) {
                 System.out.println("\nNew Circle found:");
-                DFS(entry.getValue());
+                DFS(node);
             }
         }
     }
@@ -66,6 +72,8 @@ public class Graph {
         System.out.print("\n");
 
     }
+
+
 
     //BFS algorithm------------------------------------------------------------------------------------------------------
     /*
