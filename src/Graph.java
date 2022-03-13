@@ -93,11 +93,16 @@ public class Graph {
         //while there are nodes inside the linkedlist..
         while(queue.size() != 0){
             //print the first element in the queue
-            System.out.println(queue.getFirst().getId() + "\n");
+            if(visited[queue.getFirst().getId()] ) {
+                System.out.println("Here are their followed accounts:\n");
+            }
             //for each edge that the first node in the queue has, we will store the connections in the queue
             for(Edge_M edge: queue.poll().getEdges()){
 
                 if(!visited[edge.getFollowing().getId()]){
+
+                    DIY_printer.printNode(edge.getFollowing());
+                    System.out.print("\n");
                     visited[edge.getFollowing().getId()] = true;
                     queue.add(edge.getFollowing());
                 }
@@ -107,7 +112,9 @@ public class Graph {
     }
 
 
-    public void BFS_notConnected(){
+    public void BFS_notConnected(Node_M firstNode){
+        BFS(firstNode);
+
         for (Node_M node : listNodes){
             if(node != null) {
                 if (!visited[node.getId()]) {

@@ -13,7 +13,7 @@ public class DIY_printer {
         System.out.println(" ");
         System.out.println("5. Exit");
         System.out.println(" ");
-        System.out.println("Choose an option:");
+        System.out.print("Choose an option: ");
 
 
     }
@@ -24,7 +24,7 @@ public class DIY_printer {
         System.out.println("\tC. Contextualize drama");
         System.out.println("\tD. Networking\n");
         System.out.println("\tE. Go back\n");
-        System.out.println("\tWhat functionality do you want to run?");
+        System.out.print("\tWhat functionality do you want to run? ");
     }
 
     public static void printFeedMenu(){
@@ -34,7 +34,7 @@ public class DIY_printer {
         System.out.println("\tD. Search by timestamp (exact)");
         System.out.println("\tE. Search by timestamp (range)\n");
         System.out.println("\tF. Go back\n");
-        System.out.println("\tWhat functionality do you want to run?");
+        System.out.print("\tWhat functionality do you want to run? ");
     }
 
     public static void printGraph(Graph graph){
@@ -52,11 +52,10 @@ public class DIY_printer {
 
     public static void printNode(Node_M node){
 
-        //print the node
-        System.out.print(node.getId() + ") " + node.getName() + " Follows: ");
-        //print the connections nodes
-        for(Edge_M edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
-        System.out.print("\n");
+        System.out.println("    " + node.getId() + " - " + node.getName() + " (" + node.getAlias() + ")" );
+        System.out.print("    Interests: ");
+        for(String interest: node.getInterests()) System.out.print(" -" + interest);
+        System.out.println(" ");
 
 
     }

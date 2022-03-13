@@ -26,14 +26,8 @@ public class Main  {
         Graph graph = readf.getGraph();
 
 
-
-
-
-        graph.BFS_notConnected();
-
         System.out.println();
         Scanner scanner = new Scanner(System.in);
-
 
         do {
             DIY_printer.printMainMenu();
@@ -45,8 +39,10 @@ public class Main  {
                         followers_menu_option = scanner.next().charAt(0);
                         switch (followers_menu_option) {
                             case 'A':
-                                System.out.println("\tThe user who follows the most accounts is:");
-                                showMostFollow();
+                                System.out.println("\n\tThe user who follows the most accounts is:\n");
+                                DIY_printer.printNode(graph.getOneNode(1));
+                                System.out.println("");
+                                graph.BFS_notConnected(graph.getOneNode(1));
                                 break;
                             case 'B':
                                 //code

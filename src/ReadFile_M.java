@@ -16,6 +16,7 @@ public class ReadFile_M {
     //main varibales
     private String filename;
     private Graph graph;
+    private Node_M mostfollowing;
 
     //constructor + read the file
     public ReadFile_M(String Filename) throws IOException {
@@ -75,6 +76,12 @@ public class ReadFile_M {
         numUsers = Integer.parseInt(index_loop);
         //System.out.println(numUsers);
 
+        int prev = 0;
+        int count = 0;
+        int most_count = 0;
+
+
+        //stores the info that will be stored in the edges
         int[] interactions = new int[4];
         for (int i = 0; i < numUsers; i++) {
 
@@ -95,9 +102,21 @@ public class ReadFile_M {
             }
 
             //store the interaction into Edges
-            graph.putEdge(Integer.parseInt(uis[0]), graph.getOneNode(Integer.parseInt(uis[1])), interactions[2], interactions[3]);
+            graph.putEdge(interactions[0], graph.getOneNode(interactions[1]), interactions[2], interactions[3]);
             //listNodes.get(uis[0]).setNewEdge(new Edge_M( listNodes.get(uis[1]) , interactions[2], interactions[3]) );
 
+            // Get the most folling user- -  - --  -- - - - - - - -- - - -- - -- - -- - - -
+            if(prev == interactions[0]){
+                count++;
+                if(count > most_count) {
+                    this.mostfollowing = graph.getOneNode(interactions[0]);
+                    most_count = count;
+                }
+            }else{
+                count = 1;
+            }
+            prev = interactions[0];
+            //finish the most following user - - -  -  - - - - -- - -  - - - - -  -- - - - -
         }
 
         in.close();
@@ -108,5 +127,9 @@ public class ReadFile_M {
     //return the graph
     public Graph getGraph() {
         return graph;
+    }
+
+    public Node_M getMostfollowing() {
+        return mostfollowing;
     }
 }
