@@ -45,7 +45,9 @@ public class Main  {
                                 graph.BFS_notConnected(graph.getOneNode(1));
                                 break;
                             case 'B':
-                                //code
+                                System.out.println("\nEnter your identifier: ");
+                                graph.recommendUsers(Character.getNumericValue(scanner.next().charAt(0)));
+
                                 break;
                             case 'C':
                                 //code

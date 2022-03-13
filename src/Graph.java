@@ -8,6 +8,7 @@ public class Graph {
     //declaration of the array visites and the list of nodes
     private boolean[] visited;
     private Node_M[] listNodes;
+    private recommendUsers[] recommedList;
 
     //constructor of the graph
     public Graph(int total_users) {
@@ -17,7 +18,10 @@ public class Graph {
         this.visited = new boolean[maximun];
         Arrays.fill(visited, Boolean.FALSE);
 
-        //inside the list
+        //initilizate the rec0mmend list
+        this.recommedList = new recommendUsers[maximun];
+        Arrays.fill(recommedList, null);
+
 
         //initialize the list of nodes
         this.listNodes =new Node_M[maximun];
@@ -127,4 +131,32 @@ public class Graph {
         Arrays.fill(visited, Boolean.FALSE);
     }
 
+    //Recommend users algorithm - -- - --- -- -- - - - - - - - - - - - - - - - - - - -
+    public void recommendUsers(int id){
+
+        Node_M mainNode = listNodes[id];
+        for(Node_M node : listNodes){
+            // 1) check if the user is being followed by actual user
+            if(node.getEdges().contains(mainNode)){
+                recommedList[node.getId()].setFollowed();
+            }
+            // 2) check if the users that the the main User follows follows him
+            for(Edge_M edge : mainNode.getEdges() ){
+                for(Edge_M edge_2 : edge.getFollowing().getEdges()) {
+                    if (edge_2.getFollowing() == node) {
+                        recommedList[node.getId()].newFollowedByFollowing(edge_2.getFollowing());
+                    }
+                }
+            }
+            // 3) check if the user has same interests as the mainUser
+            for(String interest: mainNode.getInterests()){
+                for(String interest_2 : node.getInterests() ){
+                    if(interest == interest_2){
+                        recommedList[node.getId()].addSimilarInterest(interest_2);
+                    }
+                }
+            }
+        }
+
+    }
 }
