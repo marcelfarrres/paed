@@ -1,3 +1,5 @@
+import org.w3c.dom.Node;
+
 import java.io.IOException;
 import java.util.*;
 
@@ -9,7 +11,7 @@ public class Graph {
 
     //constructor of the graph
     public Graph(int total_users) {
-        int maximun = (total_users * 3) + 1;
+        int maximun = (total_users * 4) ;
 
         //inside the graph set the visited to FALSE
         this.visited = new boolean[maximun];
@@ -19,6 +21,7 @@ public class Graph {
 
         //initialize the list of nodes
         this.listNodes =new Node_M[maximun];
+
 
     }
 
@@ -33,7 +36,16 @@ public class Graph {
         this.listNodes[id].setNewEdge(new Edge_M(following, timestamp, interactions));
     }
 
+    //get a node
 
+
+    public Node_M[] getListNodes() {
+        return listNodes;
+    }
+
+    public Node_M getOneNode(int id){
+        return listNodes[id];
+    }
 
     //DFS algorithms---------------------------------------------------------------------------------------------------------
     public void DFS(Node_M node) {
@@ -58,47 +70,54 @@ public class Graph {
 
     public void DFS_notConnected(){
         for (Node_M node : listNodes){
-            if(!visited[node.getId()]) {
-                System.out.println("\nNew Circle found:");
-                DFS(node);
-            }
-        }
-    }
-    public static void printNode(Node_M node){
-        //print the node
-        System.out.print(node.getId() + ") " + node.getName() + " Follows: ");
-        //print the connections nodes
-        for(Edge_M edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
-        System.out.print("\n");
-
-    }
-
-
-
-    //BFS algorithm------------------------------------------------------------------------------------------------------
-    /*
-    void BFS(int s) {
-
-        boolean visited[] = new boolean[];
-
-        LinkedList<Integer> queue = new LinkedList();
-
-        visited[s] = true;
-        queue.add(s);
-
-        while (queue.size() != 0) {
-            s = queue.poll();
-            System.out.print(s + " ");
-
-            Iterator<Integer> i = adj[s].listIterator();
-            while (i.hasNext()) {
-                int n = i.next();
-                if (!visited[n]) {
-                    visited[n] = true;
-                    queue.add(n);
+            if(node != null) {
+                if (!visited[node.getId()]) {
+                    System.out.println("\nNew Circle found:");
+                    DFS(node);
                 }
             }
         }
+        //set to false the visited list
+        Arrays.fill(visited, Boolean.FALSE);
     }
-    */
+
+
+    //BFS algorithm------------------------------------------------------------------------------------------------------
+
+    void BFS(Node_M node) {
+        //create a linkedlist in order to store the nodes that will be analyzed in the future
+        LinkedList<Node_M> queue = new LinkedList();
+        queue.add(node);
+        visited[node.getId()] = true;
+
+        //while there are nodes inside the linkedlist..
+        while(queue.size() != 0){
+            //print the first element in the queue
+            System.out.println(queue.getFirst().getId() + "\n");
+            //for each edge that the first node in the queue has, we will store the connections in the queue
+            for(Edge_M edge: queue.poll().getEdges()){
+
+                if(!visited[edge.getFollowing().getId()]){
+                    visited[edge.getFollowing().getId()] = true;
+                    queue.add(edge.getFollowing());
+                }
+
+            }
+        }
+    }
+
+
+    public void BFS_notConnected(){
+        for (Node_M node : listNodes){
+            if(node != null) {
+                if (!visited[node.getId()]) {
+                    System.out.println("\n - - - - - New Circle found: - - - - - ");
+                    BFS(node);
+                }
+            }
+        }
+        //set to false the visited list
+        Arrays.fill(visited, Boolean.FALSE);
+    }
+
 }
