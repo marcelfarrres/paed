@@ -29,6 +29,7 @@ public class Main  {
         System.out.println();
         Scanner scanner = new Scanner(System.in);
 
+        graph.recommendUsersFiller(1, 3);
         do {
             DIY_printer.printMainMenu();
             main_menu_option = Integer.parseInt(reader.readLine());
@@ -45,8 +46,8 @@ public class Main  {
                                 graph.BFS_notConnected(graph.getOneNode(1));
                                 break;
                             case 'B':
-                                System.out.println("\nEnter your identifier: ");
-                                graph.recommendUsers(Character.getNumericValue(scanner.next().charAt(0)));
+                                System.out.print("\nEnter your identifier: ");
+                                graph.recommendUsersFiller(Character.getNumericValue(scanner.next().charAt(0)), 3);
 
                                 break;
                             case 'C':

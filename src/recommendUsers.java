@@ -9,11 +9,19 @@ public class recommendUsers {
     private String similarInterests;
     private int num_similarInterests;
 
+    private boolean followback;
+
+    private int punctuation;
+
     public recommendUsers(){
         this.isFollowed = false;
         this.num_followedByFollowing = 0;
         this.num_similarInterests = 0;
         this.similarInterests = "p";
+        this.followedByFollowing = new Node_M[50];
+        this.punctuation = 0;
+        this.followback = false;
+
     }
 
     //if the user is being followed by the mother User we will not take into account in the future
@@ -59,4 +67,22 @@ public class recommendUsers {
     public String getSimilarInterests() {
         return similarInterests;
     }
+
+    //punctuation setter and getter
+    public void setPunctuation(int punctuation) {
+        this.punctuation = punctuation;
+    }
+
+    public int getPunctuation() {
+        return punctuation;
+    }
+
+    //followback setter and getter
+    public void setFollowback() {
+        this.followback = true;
+    }
+    public boolean getFolloback(){
+        return followback;
+    }
+
 }

@@ -59,4 +59,21 @@ public class DIY_printer {
 
 
     }
+
+    public static void printRecommendedUser(Node_M node, recommendUsers rec){
+        System.out.println(node.getId() + ") " + node.getName() + " - " + rec.getNum_followedByFollowing() + " FollowByFollowed: ");
+        for(Node_M node_2 : rec.getFollowedByFollowing()){
+            if(node_2 != null) {
+                System.out.println("\t\t\t\t\t\t\t\t\t\t\t- " + node_2.getId() + ") " + node_2.getName());
+            }
+        }
+        if(rec.getNum_similarInterests() > 0) {
+
+            System.out.println("\t\t\t\t"  + rec.getNum_similarInterests() + " similar interets:" + rec.getSimilarInterests());
+        }
+
+        if(rec.getIsFollowed()){
+            System.out.println("is followed by the selected\n\n");
+        }
+    }
 }

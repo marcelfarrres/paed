@@ -1,4 +1,5 @@
 import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
 import java.io.IOException;
 import java.util.*;
@@ -9,10 +10,11 @@ public class Graph {
     private boolean[] visited;
     private Node_M[] listNodes;
     private recommendUsers[] recommedList;
+    private int maximun;
 
     //constructor of the graph
     public Graph(int total_users) {
-        int maximun = (total_users * 4) ;
+        this.maximun = (total_users * 4) ;
 
         //inside the graph set the visited to FALSE
         this.visited = new boolean[maximun];
@@ -20,11 +22,13 @@ public class Graph {
 
         //initilizate the rec0mmend list
         this.recommedList = new recommendUsers[maximun];
-        Arrays.fill(recommedList, null);
-
-
+        for(int e = 1; e < maximun; e++) {
+            this.recommedList[e] = new recommendUsers();
+        }
         //initialize the list of nodes
         this.listNodes =new Node_M[maximun];
+
+
 
 
     }
@@ -132,31 +136,68 @@ public class Graph {
     }
 
     //Recommend users algorithm - -- - --- -- -- - - - - - - - - - - - - - - - - - - -
-    public void recommendUsers(int id){
+    public void recommendUsersFiller(int id, int num_of_recommends){
 
         Node_M mainNode = listNodes[id];
+        Node_M []finalNodes = new Node_M[num_of_recommends];
+        //for(int w = 0; w < num_of_recommends; w++){
+        //    finalNodes[w] = new Node_M();
+        //}
+        //1rst part - - - We get all the info needed, and we set up a punctuation
         for(Node_M node : listNodes){
+
             // 1) check if the user is being followed by actual user
-            if(node.getEdges().contains(mainNode)){
-                recommedList[node.getId()].setFollowed();
-            }
-            // 2) check if the users that the the main User follows follows him
-            for(Edge_M edge : mainNode.getEdges() ){
-                for(Edge_M edge_2 : edge.getFollowing().getEdges()) {
-                    if (edge_2.getFollowing() == node) {
-                        recommedList[node.getId()].newFollowedByFollowing(edge_2.getFollowing());
+            if(node != null) {
+
+                for(Edge_M single_edge : mainNode.getEdges() ){
+                    if(single_edge.getFollowing() == node){
+                        recommedList[node.getId()].setFollowed();
+
                     }
                 }
-            }
-            // 3) check if the user has same interests as the mainUser
-            for(String interest: mainNode.getInterests()){
-                for(String interest_2 : node.getInterests() ){
-                    if(interest == interest_2){
-                        recommedList[node.getId()].addSimilarInterest(interest_2);
+
+                // 2) check if the users that the main User follows him
+                for (Edge_M edge : mainNode.getEdges()) {
+                    for (Edge_M edge_2 : edge.getFollowing().getEdges()) {
+                        if (edge_2.getFollowing() == node) {
+                            recommedList[node.getId()].newFollowedByFollowing(edge_2.getFollowing());
+
+                        }
+                    }
+                }
+                // 3) check if the user has same interests as the mainUser
+                for (String interest : mainNode.getInterests()) {
+                    for (String interest_2 : node.getInterests()) {
+
+                        if (Objects.equals(interest, interest_2)) {
+
+                            recommedList[node.getId()].addSimilarInterest(interest_2);
+
+                        }
                     }
                 }
             }
         }
 
+
+        //2nd part - - - We get the N mos relevant users
+        for(int i = 1; i < maximun; i++){
+            if(listNodes[i] != null) {
+
+            }
+        }
+        //3nd part - - - We print the revelant users
+
+        for(int i = 1; i < maximun; i++){
+            if(listNodes[i] != null) {
+                DIY_printer.printRecommendedUser(listNodes[i], recommedList[i] );
+            }
+        }
+
+
+
+
     }
+
+
 }
