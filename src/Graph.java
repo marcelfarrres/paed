@@ -142,6 +142,7 @@ public class Graph {
             recommedList[e] = new recommendUsers();
         }
 
+        System.out.println("id: " +id + "\n");
         Node_M mainNode = listNodes[id];
 
         int counter_final = 0;
@@ -172,7 +173,7 @@ public class Graph {
                         if (edge_2.getFollowing() == node) {
                             recommedList[node.getId()].newFollowedByFollowing(edge.getFollowing());
                             //add to the punctuation
-                            recommedList[node.getId()].addPunctuation(2);
+                            recommedList[node.getId()].addPunctuation(1);
                         }
                     }
                 }
@@ -183,7 +184,7 @@ public class Graph {
                         if (Objects.equals(interest, interest_2)) {
                             recommedList[node.getId()].addSimilarInterest(interest_2);
                             //add to the punctuation
-                            recommedList[node.getId()].addPunctuation(3);
+                            recommedList[node.getId()].addPunctuation(4);
                         }
                     }
                 }
@@ -193,7 +194,7 @@ public class Graph {
                     if(following.getFollowing() == mainNode){
                         recommedList[node.getId()].setFollowback();
                         //add to the punctuation
-                        recommedList[node.getId()].addPunctuation(5);
+                        recommedList[node.getId()].addPunctuation(7);
                     }
                 }
 
@@ -236,7 +237,7 @@ public class Graph {
             }
             if (final_rec.getNum_similarInterests() > 0) {
                 if(counter_final > 0){
-                    System.out.print(", you share " + final_rec.getNum_similarInterests() + " interests ");
+                    System.out.print(", you share " + final_rec.getNum_similarInterests() + " interests");
                 }else{
                     System.out.print("You share " + final_rec.getNum_similarInterests() + " interests");
                 }

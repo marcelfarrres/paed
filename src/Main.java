@@ -5,7 +5,7 @@ import java.util.*;
 public class Main  {
 
     //constant filename
-    public static final String FILE_NAME = "FileL";
+    public static final String FILE_NAME = "FileXL";
 
     public static void main(String[] args) throws IOException {
 
@@ -41,7 +41,7 @@ public class Main  {
                                 break;
                             case 'B':
                                 System.out.print("\nEnter your identifier: ");
-                                graph.recommendUsersFiller(Character.getNumericValue(scanner.next().charAt(0)), 5);
+                                graph.recommendUsersFiller( scanner.nextInt(), 5);
 
                                 break;
                             case 'C':
