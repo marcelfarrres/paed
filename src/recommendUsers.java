@@ -69,6 +69,10 @@ public class recommendUsers {
     }
 
     //punctuation setter and getter
+    public void addPunctuation(int punctuationn) {
+        this.punctuation = this.punctuation + punctuationn;
+    }
+
     public void setPunctuation(int punctuation) {
         this.punctuation = punctuation;
     }

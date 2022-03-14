@@ -5,13 +5,7 @@ import java.util.*;
 public class Main  {
 
     //constant filename
-    public static final String FILE_NAME = "FileM";
-
-
-
-    public static void showMostFollow(){
-
-    }
+    public static final String FILE_NAME = "FileL";
 
     public static void main(String[] args) throws IOException {
 
@@ -21,7 +15,7 @@ public class Main  {
         char followers_menu_option = 'p';
         char feed_menu_option = 'p';
 
-        //initializate the graph
+        //initialize the graph
         ReadFile_M readf = new ReadFile_M(FILE_NAME);
         Graph graph = readf.getGraph();
 
@@ -29,7 +23,7 @@ public class Main  {
         System.out.println();
         Scanner scanner = new Scanner(System.in);
 
-        graph.recommendUsersFiller(1, 3);
+
         do {
             DIY_printer.printMainMenu();
             main_menu_option = Integer.parseInt(reader.readLine());
@@ -41,13 +35,13 @@ public class Main  {
                         switch (followers_menu_option) {
                             case 'A':
                                 System.out.println("\n\tThe user who follows the most accounts is:\n");
-                                DIY_printer.printNode(graph.getOneNode(1));
+                                DIY_printer.printNode(readf.getMostfollowing());
                                 System.out.println("");
-                                graph.BFS_notConnected(graph.getOneNode(1));
+                                graph.BFS_notConnected(readf.getMostfollowing());
                                 break;
                             case 'B':
                                 System.out.print("\nEnter your identifier: ");
-                                graph.recommendUsersFiller(Character.getNumericValue(scanner.next().charAt(0)), 3);
+                                graph.recommendUsersFiller(Character.getNumericValue(scanner.next().charAt(0)), 5);
 
                                 break;
                             case 'C':

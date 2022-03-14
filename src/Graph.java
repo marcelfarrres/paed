@@ -9,7 +9,7 @@ public class Graph {
     //declaration of the array visites and the list of nodes
     private boolean[] visited;
     private Node_M[] listNodes;
-    private recommendUsers[] recommedList;
+
     private int maximun;
 
     //constructor of the graph
@@ -20,11 +20,7 @@ public class Graph {
         this.visited = new boolean[maximun];
         Arrays.fill(visited, Boolean.FALSE);
 
-        //initilizate the rec0mmend list
-        this.recommedList = new recommendUsers[maximun];
-        for(int e = 1; e < maximun; e++) {
-            this.recommedList[e] = new recommendUsers();
-        }
+
         //initialize the list of nodes
         this.listNodes =new Node_M[maximun];
 
@@ -138,21 +134,35 @@ public class Graph {
     //Recommend users algorithm - -- - --- -- -- - - - - - - - - - - - - - - - - - - -
     public void recommendUsersFiller(int id, int num_of_recommends){
 
+        //define the variables and arrays
+        recommendUsers[] recommedList;
+        //initialize the rec0mend list
+        recommedList = new recommendUsers[maximun];
+        for(int e = 1; e < maximun; e++) {
+            recommedList[e] = new recommendUsers();
+        }
+
         Node_M mainNode = listNodes[id];
+
+        int counter_final = 0;
+        int bigPunt = 0;
+        int []savePunt = new int[num_of_recommends];
         Node_M []finalNodes = new Node_M[num_of_recommends];
-        //for(int w = 0; w < num_of_recommends; w++){
-        //    finalNodes[w] = new Node_M();
-        //}
+
+        //we set the node that the ask for recommends with a negative punctuation
+        recommedList[id].addPunctuation(-10000000);
+
+
         //1rst part - - - We get all the info needed, and we set up a punctuation
         for(Node_M node : listNodes){
-
-            // 1) check if the user is being followed by actual user
             if(node != null) {
 
+                // 1) check if the user is being followed by actual user
                 for(Edge_M single_edge : mainNode.getEdges() ){
                     if(single_edge.getFollowing() == node){
                         recommedList[node.getId()].setFollowed();
-
+                        //add to the punctuation
+                        recommedList[node.getId()].addPunctuation(-10000000);
                     }
                 }
 
@@ -160,38 +170,100 @@ public class Graph {
                 for (Edge_M edge : mainNode.getEdges()) {
                     for (Edge_M edge_2 : edge.getFollowing().getEdges()) {
                         if (edge_2.getFollowing() == node) {
-                            recommedList[node.getId()].newFollowedByFollowing(edge_2.getFollowing());
-
+                            recommedList[node.getId()].newFollowedByFollowing(edge.getFollowing());
+                            //add to the punctuation
+                            recommedList[node.getId()].addPunctuation(2);
                         }
                     }
                 }
+
                 // 3) check if the user has same interests as the mainUser
                 for (String interest : mainNode.getInterests()) {
                     for (String interest_2 : node.getInterests()) {
-
                         if (Objects.equals(interest, interest_2)) {
-
                             recommedList[node.getId()].addSimilarInterest(interest_2);
-
+                            //add to the punctuation
+                            recommedList[node.getId()].addPunctuation(3);
                         }
                     }
                 }
+
+                // 4) check if the user is following the main user
+                for(Edge_M following: node.getEdges()){
+                    if(following.getFollowing() == mainNode){
+                        recommedList[node.getId()].setFollowback();
+                        //add to the punctuation
+                        recommedList[node.getId()].addPunctuation(5);
+                    }
+                }
+
             }
         }
 
 
-        //2nd part - - - We get the N mos relevant users
-        for(int i = 1; i < maximun; i++){
-            if(listNodes[i] != null) {
 
+        //2nd part - - - We find the N most similar to the user
+
+        for(int e = 0; e < num_of_recommends; e++){
+            bigPunt = 0;
+
+            for(int q = 0; q < maximun; q++){
+                if (listNodes[q] != null) {
+                    if(recommedList[q].getPunctuation() > bigPunt) {
+                        bigPunt = recommedList[q].getPunctuation();
+                        finalNodes[e] = listNodes[q];
+                    }
+                }
             }
+            savePunt[e] = recommedList[finalNodes[e].getId()].getPunctuation();
+            recommedList[finalNodes[e].getId()].addPunctuation(-1000000);
         }
-        //3nd part - - - We print the revelant users
 
-        for(int i = 1; i < maximun; i++){
-            if(listNodes[i] != null) {
-                DIY_printer.printRecommendedUser(listNodes[i], recommedList[i] );
+        //3rd part - - - print the recommended users
+        for(int i = 0; i < num_of_recommends; i++){
+            //assign the recommended user that we will work with to make it easier
+            recommendUsers final_rec = recommedList[finalNodes[i].getId()];
+            //return their real punt
+            recommedList[finalNodes[i].getId()].setPunctuation(savePunt[i]);
+            DIY_printer.printNode(finalNodes[i]);
+            //print the last phrase
+            counter_final = 0;
+            System.out.print("\tCriteria: ");
+
+            if(final_rec.getFolloback() ) {
+                System.out.print("They follow you");
+                counter_final++;
             }
+            if (final_rec.getNum_similarInterests() > 0) {
+                if(counter_final > 0){
+                    System.out.print(", you share " + final_rec.getNum_similarInterests() + " interests ");
+                }else{
+                    System.out.print("You share " + final_rec.getNum_similarInterests() + " interests");
+                }
+                counter_final++;
+            }
+
+            if (final_rec.getNum_followedByFollowing() > 0) {
+                if (counter_final == 0) {
+                    System.out.print("Is followed by ");
+                } else {
+                    System.out.print(" and is followed by ");
+                }
+
+                for (int t = 0; t < final_rec.getNum_followedByFollowing(); t++) {
+                    System.out.print(final_rec.getFollowedByFollowing()[t].getId() + " - " + final_rec.getFollowedByFollowing()[t].getName() + " (" + final_rec.getFollowedByFollowing()[t].getAlias() + ")");
+                    if (t + 1 < final_rec.getNum_followedByFollowing()) {
+                        System.out.print(", ");
+                    }
+                }
+
+            }
+
+
+
+            System.out.println("");
+            System.out.println("\tPunctuation: " + recommedList[finalNodes[i].getId()].getPunctuation()  + "\n");
+
         }
 
 
