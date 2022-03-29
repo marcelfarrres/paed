@@ -38,6 +38,20 @@ public class Node_M {
     public String getOneInterest(int id_new) { return interest[id_new]; }
     public Edge_M getOneEdge(int id_new) { return list_edges.get(id_new); }
     public List<Edge_M> getEdges(){return list_edges;}
+    public List<Node_M> getSuccessors(){
+        List<Node_M> solution = new ArrayList<Node_M>();
+        for(Edge_M edge : this.list_edges){
+            solution.add(edge.getFollowing());
+        }
+        return solution;
+    }
+    public void printSuccessors(){
+
+        for(Edge_M edge : this.list_edges){
+            System.out.print(" " + edge.getFollowing().getId());
+        }
+        System.out.println();
+    }
 
     //getter of the edges
     public String getNameEdge(int id_new){

@@ -5,7 +5,8 @@ import java.util.*;
 public class Main  {
 
     //constant filename
-    public static final String FILE_NAME = "FileXL";
+    public static final String FILE_NAME = "dagS";
+
 
     public static void main(String[] args) throws IOException {
 
@@ -45,7 +46,7 @@ public class Main  {
 
                                 break;
                             case 'C':
-                                //code
+                                graph.contDrama(readf.getMostfollowing());
                                 break;
                             case 'D':
                                 //code

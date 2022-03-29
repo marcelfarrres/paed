@@ -12,6 +12,9 @@ public class Graph {
 
     private int maximun;
 
+    //declaration of the stack that will be used in the drama option
+    Stack<Node_M> stack = new Stack<Node_M>();
+
     //constructor of the graph
     public Graph(int total_users) {
         this.maximun = (total_users * 4) ;
@@ -23,9 +26,6 @@ public class Graph {
 
         //initialize the list of nodes
         this.listNodes =new Node_M[maximun];
-
-
-
 
     }
 
@@ -41,8 +41,6 @@ public class Graph {
     }
 
     //get a node
-
-
     public Node_M[] getListNodes() {
         return listNodes;
     }
@@ -87,7 +85,6 @@ public class Graph {
 
 
     //BFS algorithm------------------------------------------------------------------------------------------------------
-
     void BFS(Node_M node) {
         //create a linkedlist in order to store the nodes that will be analyzed in the future
         LinkedList<Node_M> queue = new LinkedList();
@@ -115,7 +112,6 @@ public class Graph {
         }
     }
 
-
     public void BFS_notConnected(Node_M firstNode){
         BFS(firstNode);
 
@@ -131,7 +127,7 @@ public class Graph {
         Arrays.fill(visited, Boolean.FALSE);
     }
 
-    //Recommend users algorithm - -- - --- -- -- - - - - - - - - - - - - - - - - - - -
+    //Recommend users algorithm -------------------------------------------------------------------------------------------
     public void recommendUsersFiller(int id, int num_of_recommends){
 
         //define the variables and arrays
@@ -257,20 +253,53 @@ public class Graph {
                         System.out.print(", ");
                     }
                 }
-
             }
-
-
 
             System.out.println("");
             System.out.println("\tPunctuation: " + recommedList[finalNodes[i].getId()].getPunctuation()  + "\n");
+        }
+    }
 
+    //contextualizing drama---------------------------------------------------------------------------------------------
+
+    public void contDrama(Node_M MostFollowedNode){
+
+        //if there are nodes without visiting
+        for (Node_M node : listNodes){
+            if(node != null) {
+                if (!visited[node.getId()]) {
+                    System.out.println("\n - - - - - New Circle found: - - - - - " + node.getId());
+                    drama_visiter(node);
+                }
+            }
         }
 
+        //print the stack
+        while(!stack.empty()){
+            Node_M aux = stack.pop();
+            System.out.print(aux.getId() + " - " + aux.getName() + " (" + aux.getAlias() + ")");
+            aux.printSuccessors();
+            if(stack.size() != 0){
+                System.out.println("↓");
+            }
+        }
 
+        //set to false the visited list
+        Arrays.fill(visited, Boolean.FALSE);
+    }
 
+    public void drama_visiter(Node_M node){
+        for(Node_M successor : node.getSuccessors()){
+            if(!visited[successor.getId()]){
+                drama_visiter(successor);
+            }
+        }
+
+        visited[node.getId()] = true;
+        stack.add(node);
 
     }
+
 
 
 }
