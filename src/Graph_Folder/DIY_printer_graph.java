@@ -1,6 +1,8 @@
-public class DIY_printer {
+package Graph_Folder;
 
-    public DIY_printer() {
+public class DIY_printer_graph {
+
+    public DIY_printer_graph() {
 
     }
     public static void printMainMenu(){
@@ -38,19 +40,19 @@ public class DIY_printer {
     }
 
     public static void printGraph(Graph graph){
-        for(Node_M sn : graph.getListNodes()) {
+        for(Node_G sn : graph.getListNodes()) {
             if(sn != null) {
                 System.out.print(sn.getId() + ", " + sn.getName() + ", " + sn.getAlias());
                 for (String interest : sn.getInterests()) System.out.print(", " + interest);
                 System.out.print("\n    Following:");
-                for (Edge_M interaction : sn.getEdges()) System.out.print(" " + interaction.getFollowing().getName());
+                for (Edge_G interaction : sn.getEdges()) System.out.print(" " + interaction.getFollowing().getName());
                 System.out.println("\n");
             }
 
         }
     }
 
-    public static void printNode(Node_M node){
+    public static void printNode(Node_G node){
 
         System.out.println("    " + node.getId() + " - " + node.getName() + " (" + node.getAlias() + ")" );
         System.out.print("    Interests: ");
@@ -60,9 +62,9 @@ public class DIY_printer {
 
     }
 
-    public static void printRecommendedUser(Node_M node, recommendUsers rec){
+    public static void printRecommendedUser(Node_G node, recommendUsers rec){
         System.out.println(node.getId() + ") " + node.getName() + " - " + rec.getNum_followedByFollowing() + " FollowByFollowed: ");
-        for(Node_M node_2 : rec.getFollowedByFollowing()){
+        for(Node_G node_2 : rec.getFollowedByFollowing()){
             if(node_2 != null) {
                 System.out.println("\t\t\t\t\t\t\t\t\t\t\t- " + node_2.getId() + ") " + node_2.getName());
             }

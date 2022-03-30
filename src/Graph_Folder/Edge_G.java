@@ -1,17 +1,19 @@
-public class Edge_M {
+package Graph_Folder;
 
-    private Node_M following;
+public class Edge_G {
+
+    private Node_G following;
     private int timestamp;
     private int interactions;
 
-    public Edge_M(Node_M following, int timestamp, int interactions) {
+    public Edge_G(Node_G following, int timestamp, int interactions) {
         this.following = following;
         this.timestamp = timestamp;
         this.interactions = interactions;
     }
 
     //setter
-    public void setFollowing(Node_M aux){
+    public void setFollowing(Node_G aux){
         this.following = aux;
     }
 
@@ -33,7 +35,7 @@ public class Edge_M {
         return timestamp;
     }
 
-    public Node_M getFollowing() {
+    public Node_G getFollowing() {
         return following;
     }
 }

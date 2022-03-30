@@ -1,17 +1,19 @@
+package Graph_Folder;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Node_M {
+public class Node_G {
     private int id;
     private String name;
     private String alias;
     private String[] interest;
-    private List<Edge_M> list_edges;
+    private List<Edge_G> list_edges;
 
-    public Node_M() {
+    public Node_G() {
     }
 
-    public Node_M(int id, String name, String alias, String[] interest) {
+    public Node_G(int id, String name, String alias, String[] interest) {
         this.id = id;
         this.name = name;
         this.alias = alias;
@@ -21,7 +23,7 @@ public class Node_M {
     }
 
     //setter
-    public void setNewEdge(Edge_M connection)
+    public void setNewEdge(Edge_G connection)
     {
         this.list_edges.add(connection);
     }
@@ -36,18 +38,18 @@ public class Node_M {
     public String getAlias() { return alias; }
     public String[] getInterests() { return interest; }
     public String getOneInterest(int id_new) { return interest[id_new]; }
-    public Edge_M getOneEdge(int id_new) { return list_edges.get(id_new); }
-    public List<Edge_M> getEdges(){return list_edges;}
-    public List<Node_M> getSuccessors(){
-        List<Node_M> solution = new ArrayList<Node_M>();
-        for(Edge_M edge : this.list_edges){
+    public Edge_G getOneEdge(int id_new) { return list_edges.get(id_new); }
+    public List<Edge_G> getEdges(){return list_edges;}
+    public List<Node_G> getSuccessors(){
+        List<Node_G> solution = new ArrayList<Node_G>();
+        for(Edge_G edge : this.list_edges){
             solution.add(edge.getFollowing());
         }
         return solution;
     }
     public void printSuccessors(){
 
-        for(Edge_M edge : this.list_edges){
+        for(Edge_G edge : this.list_edges){
             System.out.print(" " + edge.getFollowing().getId());
         }
         System.out.println();

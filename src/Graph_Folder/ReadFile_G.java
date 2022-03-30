@@ -1,8 +1,9 @@
+package Graph_Folder;
+
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
-public class ReadFile_M {
+public class ReadFile_G {
 
     //helping funtion
     private String removeLastCharacter(String str) {
@@ -16,10 +17,10 @@ public class ReadFile_M {
     //main varibales
     private String filename;
     private Graph graph;
-    private Node_M mostfollowing;
+    private Node_G mostfollowing;
 
     //constructor + read the file
-    public ReadFile_M(String Filename) throws IOException {
+    public ReadFile_G(String Filename) throws IOException {
         this.filename = Filename;
 
         //read values from the text file
@@ -104,7 +105,7 @@ public class ReadFile_M {
 
             //store the interaction into Edges
             graph.putEdge(interactions[0], graph.getOneNode(interactions[1]), interactions[2], interactions[3]);
-            //listNodes.get(uis[0]).setNewEdge(new Edge_M( listNodes.get(uis[1]) , interactions[2], interactions[3]) );
+            //listNodes.get(uis[0]).setNewEdge(new Graph_Folder.Edge_M( listNodes.get(uis[1]) , interactions[2], interactions[3]) );
 
             // Get the most folling user- -  - --  -- - - - - - - -- - - -- - -- - -- - - -
             if(prev == interactions[0]){
@@ -130,7 +131,7 @@ public class ReadFile_M {
         return graph;
     }
 
-    public Node_M getMostfollowing() {
+    public Node_G getMostfollowing() {
         return mostfollowing;
     }
 }

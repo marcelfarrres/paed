@@ -1,19 +1,18 @@
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
+package Graph_Folder;
 
-import java.io.IOException;
+
 import java.util.*;
 
 public class Graph {
 
     //declaration of the array visites and the list of nodes
     private boolean[] visited;
-    private Node_M[] listNodes;
+    private Node_G[] listNodes;
 
     private int maximun;
 
     //declaration of the stack that will be used in the drama option
-    Stack<Node_M> stack = new Stack<Node_M>();
+    Stack<Node_G> stack = new Stack<Node_G>();
 
     //constructor of the graph
     public Graph(int total_users) {
@@ -25,32 +24,32 @@ public class Graph {
 
 
         //initialize the list of nodes
-        this.listNodes =new Node_M[maximun];
+        this.listNodes =new Node_G[maximun];
 
     }
 
     //insert a node function
     public void putNode(int id, String name, String alias, String[] interest){
-        Node_M node = new Node_M(id, name, alias, interest);
+        Node_G node = new Node_G(id, name, alias, interest);
         this.listNodes[id] = node;
     }
 
     //insert an edge function
-    public void putEdge(int id, Node_M following, int timestamp, int interactions){
-        this.listNodes[id].setNewEdge(new Edge_M(following, timestamp, interactions));
+    public void putEdge(int id, Node_G following, int timestamp, int interactions){
+        this.listNodes[id].setNewEdge(new Edge_G(following, timestamp, interactions));
     }
 
     //get a node
-    public Node_M[] getListNodes() {
+    public Node_G[] getListNodes() {
         return listNodes;
     }
 
-    public Node_M getOneNode(int id){
+    public Node_G getOneNode(int id){
         return listNodes[id];
     }
 
     //DFS algorithms---------------------------------------------------------------------------------------------------------
-    public void DFS(Node_M node) {
+    public void DFS(Node_G node) {
         //set the Node to visited using the id of itself in the array Visited
         if(!visited[node.getId()] ){
 
@@ -59,10 +58,10 @@ public class Graph {
             //print the node
             System.out.print(node.getId() + ") " + node.getName() + " Follows: ");
             //print the connections nodes
-            for(Edge_M edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
+            for(Edge_G edge_print: node.getEdges()) System.out.print(edge_print.getFollowing().getName() + " ");
             System.out.print("\n");
             //for each relation we check if it has been visited, and we call recursion
-            for(Edge_M edge :node.getEdges() ){
+            for(Edge_G edge :node.getEdges() ){
                 if(!visited[edge.getFollowing().getId()]){
                     DFS(edge.getFollowing() );
                 }
@@ -71,7 +70,7 @@ public class Graph {
     }
 
     public void DFS_notConnected(){
-        for (Node_M node : listNodes){
+        for (Node_G node : listNodes){
             if(node != null) {
                 if (!visited[node.getId()]) {
                     System.out.println("\nNew Circle found:");
@@ -85,9 +84,9 @@ public class Graph {
 
 
     //BFS algorithm------------------------------------------------------------------------------------------------------
-    void BFS(Node_M node) {
+    void BFS(Node_G node) {
         //create a linkedlist in order to store the nodes that will be analyzed in the future
-        LinkedList<Node_M> queue = new LinkedList();
+        LinkedList<Node_G> queue = new LinkedList();
         queue.add(node);
         visited[node.getId()] = true;
 
@@ -98,11 +97,11 @@ public class Graph {
                 System.out.println("Here are their followed accounts:\n");
             }
             //for each edge that the first node in the queue has, we will store the connections in the queue
-            for(Edge_M edge: queue.poll().getEdges()){
+            for(Edge_G edge: queue.poll().getEdges()){
 
                 if(!visited[edge.getFollowing().getId()]){
 
-                    DIY_printer.printNode(edge.getFollowing());
+                    DIY_printer_graph.printNode(edge.getFollowing());
                     System.out.print("\n");
                     visited[edge.getFollowing().getId()] = true;
                     queue.add(edge.getFollowing());
@@ -112,10 +111,10 @@ public class Graph {
         }
     }
 
-    public void BFS_notConnected(Node_M firstNode){
+    public void BFS_notConnected(Node_G firstNode){
         BFS(firstNode);
 
-        for (Node_M node : listNodes){
+        for (Node_G node : listNodes){
             if(node != null) {
                 if (!visited[node.getId()]) {
                     System.out.println("\n - - - - - New Circle found: - - - - - ");
@@ -139,23 +138,23 @@ public class Graph {
         }
 
         System.out.println("id: " +id + "\n");
-        Node_M mainNode = listNodes[id];
+        Node_G mainNode = listNodes[id];
 
         int counter_final = 0;
         int bigPunt = 0;
         int []savePunt = new int[num_of_recommends];
-        Node_M []finalNodes = new Node_M[num_of_recommends];
+        Node_G[]finalNodes = new Node_G[num_of_recommends];
 
         //we set the node that the ask for recommends with a negative punctuation
         recommedList[id].addPunctuation(-10000000);
 
 
         //1rst part - - - We get all the info needed, and we set up a punctuation
-        for(Node_M node : listNodes){
+        for(Node_G node : listNodes){
             if(node != null) {
 
                 // 1) check if the user is being followed by actual user
-                for(Edge_M single_edge : mainNode.getEdges() ){
+                for(Edge_G single_edge : mainNode.getEdges() ){
                     if(single_edge.getFollowing() == node){
                         recommedList[node.getId()].setFollowed();
                         //add to the punctuation
@@ -164,8 +163,8 @@ public class Graph {
                 }
 
                 // 2) check if the users that the main User follows him
-                for (Edge_M edge : mainNode.getEdges()) {
-                    for (Edge_M edge_2 : edge.getFollowing().getEdges()) {
+                for (Edge_G edge : mainNode.getEdges()) {
+                    for (Edge_G edge_2 : edge.getFollowing().getEdges()) {
                         if (edge_2.getFollowing() == node) {
                             recommedList[node.getId()].newFollowedByFollowing(edge.getFollowing());
                             //add to the punctuation
@@ -186,7 +185,7 @@ public class Graph {
                 }
 
                 // 4) check if the user is following the main user
-                for(Edge_M following: node.getEdges()){
+                for(Edge_G following: node.getEdges()){
                     if(following.getFollowing() == mainNode){
                         recommedList[node.getId()].setFollowback();
                         //add to the punctuation
@@ -222,7 +221,7 @@ public class Graph {
             recommendUsers final_rec = recommedList[finalNodes[i].getId()];
             //return their real punt
             recommedList[finalNodes[i].getId()].setPunctuation(savePunt[i]);
-            DIY_printer.printNode(finalNodes[i]);
+            DIY_printer_graph.printNode(finalNodes[i]);
             //print the last phrase
             counter_final = 0;
             System.out.print("\tCriteria: ");
@@ -262,10 +261,10 @@ public class Graph {
 
     //contextualizing drama---------------------------------------------------------------------------------------------
 
-    public void contDrama(Node_M MostFollowedNode){
+    public void contDrama(Node_G MostFollowedNode){
 
         //if there are nodes without visiting
-        for (Node_M node : listNodes){
+        for (Node_G node : listNodes){
             if(node != null) {
                 if (!visited[node.getId()]) {
                     System.out.println("\n - - - - - New Circle found: - - - - - " + node.getId());
@@ -276,7 +275,7 @@ public class Graph {
 
         //print the stack
         while(!stack.empty()){
-            Node_M aux = stack.pop();
+            Node_G aux = stack.pop();
             System.out.print(aux.getId() + " - " + aux.getName() + " (" + aux.getAlias() + ")");
             aux.printSuccessors();
             if(stack.size() != 0){
@@ -288,8 +287,8 @@ public class Graph {
         Arrays.fill(visited, Boolean.FALSE);
     }
 
-    public void drama_visiter(Node_M node){
-        for(Node_M successor : node.getSuccessors()){
+    public void drama_visiter(Node_G node){
+        for(Node_G successor : node.getSuccessors()){
             if(!visited[successor.getId()]){
                 drama_visiter(successor);
             }

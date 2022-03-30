@@ -1,10 +1,10 @@
-import java.util.ArrayList;
+package Graph_Folder;
 
 public class recommendUsers {
 
     private boolean isFollowed;
     private int num_followedByFollowing;
-    private Node_M[] followedByFollowing;
+    private Node_G[] followedByFollowing;
 
     private String similarInterests;
     private int num_similarInterests;
@@ -18,7 +18,7 @@ public class recommendUsers {
         this.num_followedByFollowing = 0;
         this.num_similarInterests = 0;
         this.similarInterests = "p";
-        this.followedByFollowing = new Node_M[50];
+        this.followedByFollowing = new Node_G[50];
         this.punctuation = 0;
         this.followback = false;
 
@@ -35,7 +35,7 @@ public class recommendUsers {
 
 
     //add if the recommended user is followed by a followed user of the mother user
-    public void newFollowedByFollowing(Node_M node){
+    public void newFollowedByFollowing(Node_G node){
         followedByFollowing[num_followedByFollowing] = node;
         num_followedByFollowing++;
     }
@@ -44,7 +44,7 @@ public class recommendUsers {
         return num_followedByFollowing;
     }
     //get the list of users that follows the recommended user
-    public Node_M[] getFollowedByFollowing() {
+    public Node_G[] getFollowedByFollowing() {
         return followedByFollowing;
     }
 
