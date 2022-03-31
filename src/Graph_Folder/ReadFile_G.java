@@ -25,7 +25,7 @@ public class ReadFile_G {
 
         //read values from the text file
 
-        BufferedReader in = new BufferedReader( new java.io.FileReader("C:\\Users\\marce\\Desktop\\PAED_2ndSem\\TextFiles\\file\\"+ filename +".txt"));
+        BufferedReader in = new BufferedReader( new java.io.FileReader("C:\\Users\\marce\\Desktop\\PAED_2ndSem\\TextFiles\\graphs\\"+ filename +".txt"));
 
 
         //we define a variable to store the info of a user all in the same String

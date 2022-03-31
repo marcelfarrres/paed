@@ -1,7 +1,9 @@
 import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
+import Tree_Folder.DIY_printer_tree;
 import Tree_Folder.Node_T;
+import Tree_Folder.ReadFile_T;
 import Tree_Folder.Tree;
 
 import java.io.*;
@@ -20,47 +22,24 @@ public class Main  {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         int main_menu_option = 0;
         char followers_menu_option = 'p';
+
+        //feed option
         char feed_menu_option = 'p';
+        String[] newNode_T = new String[5];
+        int eraseID = 0;
 
-        //initialize the graph
-        ReadFile_G readf = new ReadFile_G(FILE_NAME_GRAPH);
-        Graph graph = readf.getGraph();
+        //----------------------------------------------initialize the graph
+        ReadFile_G file_G = new ReadFile_G(FILE_NAME_GRAPH);
+        Graph graph = file_G.getGraph();
 
+        //----------------------------------------------initialize the tree
+        ReadFile_T file_T = new ReadFile_T(FILE_NAME_TREE);
+        Tree tree = file_T.getTree();
 
+        //-------------------------------------------SCANNER FOR MAIN MENU
         System.out.println();
         Scanner scanner = new Scanner(System.in);
-
-
-        //tree lab
-        Tree tree = new Tree(new Node_T(1,"superiorNODE", "y","y", 3));
-        tree.superiorNode.left = new Node_T(2,"HOLA", "y","y", 3);
-        tree.superiorNode.right = new Node_T(3,"ADIOS", "y","y", 3);
-
-        tree.superiorNode.left.left = new Node_T(4,"AAAA", "y","y", 3);
-        tree.superiorNode.left.right = new Node_T(5,"BBBB", "y","y", 3);
-        tree.superiorNode.right.left = new Node_T(6,"CCCC", "y","y", 3);
-        tree.superiorNode.right.right = new Node_T(7,"DDDD", "y","y", 3);
-/*
-        tree.superiorNode.left.left.left = new Node_T(4,"1111", "y","y", 3);
-        tree.superiorNode.left.left.right = new Node_T(4,"2222", "y","y", 3);
-        tree.superiorNode.left.right.left = new Node_T(4,"3333", "y","y", 3);
-        tree.superiorNode.left.right.right = new Node_T(4,"4444", "y","y", 3);
-        tree.superiorNode.right.left.left = new Node_T(4,"5555", "y","y", 3);
-        tree.superiorNode.right.left.right = new Node_T(4,"6666", "y","y", 3);
-        tree.superiorNode.right.right.left = new Node_T(4,"7777", "y","y", 3);
-        tree.superiorNode.right.right.right = new Node_T(4,"8888", "y","y", 3);
-
-
-
- */
-
-        tree.totalNodes = 16;
-        tree.addNode(tree.superiorNode, new Node_T(4,"1111", "y","y", 3));
-        tree.printTree(tree.superiorNode);
-        System.out.println("\n\n\n\n\n\n");
-
-
-
+        tree.print2D(tree.superiorNode);
 
 
         do {
@@ -74,9 +53,9 @@ public class Main  {
                         switch (followers_menu_option) {
                             case 'A':
                                 System.out.println("\n\tThe user who follows the most accounts is:\n");
-                                DIY_printer_graph.printNode(readf.getMostfollowing());
+                                DIY_printer_graph.printNode(file_G.getMostfollowing());
                                 System.out.println("");
-                                graph.BFS_notConnected(readf.getMostfollowing());
+                                graph.BFS_notConnected(file_G.getMostfollowing());
                                 break;
                             case 'B':
                                 System.out.print("\nEnter your identifier: ");
@@ -84,7 +63,7 @@ public class Main  {
 
                                 break;
                             case 'C':
-                                graph.contDrama(readf.getMostfollowing());
+                                graph.contDrama(file_G.getMostfollowing());
                                 System.out.println();
                                 break;
                             case 'D':
@@ -97,14 +76,32 @@ public class Main  {
                     break;
                 case 2:
                     do {
-                        DIY_printer_graph.printFeedMenu();
+                        DIY_printer_tree.printFeedMenu();
                         feed_menu_option = scanner.next().charAt(0);
-                        switch (followers_menu_option) {
+
+                        switch (feed_menu_option) {
                             case 'A':
+
+                                DIY_printer_tree.printAddNodeAtTheTree();
+
+                                newNode_T[0] = scanner.next();
+                                newNode_T[1] = scanner.next();
+                                newNode_T[2] = scanner.next();
+                                newNode_T[3] = scanner.next();
+                                newNode_T[4] = scanner.next();
+                                //add the node
+                                tree.addNode(tree.superiorNode, new Node_T(Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) ));
+                                tree.print2D(tree.superiorNode);
+
 
                                 break;
                             case 'B':
-                                //code
+
+                                System.out.print("\nEnter the algorithm's identifier: ");
+                                eraseID = scanner.nextInt();
+                                tree.eraseNode_T(tree.superiorNode, eraseID);
+                                tree.print2D(tree.superiorNode);
+
                                 break;
                             case 'C':
                                 //code

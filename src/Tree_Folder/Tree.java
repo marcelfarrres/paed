@@ -20,60 +20,109 @@ public class Tree {
 
     }
 
-    public boolean addNode(Node_T sourceNode, Node_T NodeToIntroduce){
+    //----------------------------------------------------------------------------ADDNODE - sorted by ID in order to easy to find
 
-        if(sourceNode.left == null){
-            sourceNode.left = NodeToIntroduce;
-            return true;
-        }else if(sourceNode.right == null){
-            sourceNode.right = NodeToIntroduce;
-            return true;
+    public void addNode(Node_T sourceNode, Node_T NodeToIntroduce){
+        //we first choose the direction (left, right) depending of the ID of the Node
+        if(NodeToIntroduce.id < sourceNode.id){
+            //then, depending on if it has a value we introduce the new node or not
+            if(sourceNode.left == null){
+                sourceNode.left = NodeToIntroduce;
+            }else {
+                addNode(sourceNode.left, NodeToIntroduce);
+            }
         }else{
-            boolean added_left = addNode(sourceNode, sourceNode.left);
-            if(!added_left) {
-                addNode(sourceNode, sourceNode.right);
-
+            if(sourceNode.right == null) {
+                sourceNode.right = NodeToIntroduce;
+            }else{
+                addNode(sourceNode.right, NodeToIntroduce);
             }
         }
-        return false;
+    }
+
+    //-----------------------------------------------------------------ERASE NODE
+
+    public Node_T eraseNode_T(Node_T node , int id){
+
+        if(node.id > id){
+            //if the id is smaller than the one we are analysing we recursive call using left side
+            eraseNode_T(node.left, id);
+        }else if (node.id < id){
+            //if the id is bigger, we go to the right side of the node
+            eraseNode_T(node.right, id);
+        }else {
+            //if the id is equal we have to remove it
+            if(node.left == null && node.right == null){
+                node = null;
+            }else if(node.right != null){
+                changeNodes(successor(node), node);
+                node.right = eraseNode_T(node.right, node.id);
+            }else{
+                changeNodes(predecessor(node), node);
+                node.left = eraseNode_T(node.left, node.id);
+            }
+        }
+        return node;
+    }
+
+    private Node_T successor(Node_T Succesor){
+        Succesor = Succesor.right;
+        while(Succesor.left != null){
+            Succesor = Succesor.left;
+        }
+        return Succesor;
+    }
+
+    private Node_T predecessor(Node_T Predecessor){
+        Predecessor = Predecessor.left;
+
+        while(Predecessor.right != null){
+            Predecessor = Predecessor.right;
+        }
+        return Predecessor;
+    }
+
+    private void changeNodes(Node_T final_node, Node_T erased_node){
+
+        erased_node.id = final_node.id;
+        erased_node.name = final_node.name;
+        erased_node.timestamp = final_node.timestamp;
+        erased_node.cost = final_node.cost;
+        erased_node.language = final_node.language;
+    }
+
+    //-----------------------------------------------------------------PRINT_TREE
+    private void print2DUtil(Node_T root, int space)
+    {
+        // Base case
+        if (root == null)
+            return;
+
+        // Increase distance between levels
+        space += totalNodes;
+
+        // Process right child first
+        print2DUtil(root.right, space);
+
+        // Print current node after space
+        // count
+        System.out.print("\n");
+        for (int i = totalNodes; i < space; i++)
+            System.out.print(" ");
+        System.out.print(root.id + "\n");
+
+        // Process left child
+        print2DUtil(root.left, space);
+    }
+    // Wrapper over print2DUtil()
+    public void print2D(Node_T root)
+    {
+        // Pass initial space count as 0
+        print2DUtil(root, 0);
     }
 
 
 
 
 
-    public void printTree(Node_T node) {
-        //create a linkedlist in order to store the nodes that will be analyzed in the future
-        LinkedList<Node_T> queue = new LinkedList();
-        queue.add(node);
-        int num_spaces = totalNodes;
-        String spaces;
-        int counter = 0;
-
-        int[] number_of_spaces = {totalNodes*3/8, totalNodes/4, totalNodes/8, totalNodes/8, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16, totalNodes/16};
-        spaces = String.format("%1$"+number_of_spaces[counter] +"s", "");
-        String[] enters = {"\n", "\n", "\n", "", "\n", "", "", "", "", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" };
-
-        System.out.print(spaces + node.name);
-
-        //while there are nodes inside the linkedlist..
-        while(queue.size() != 0){
-            counter++;
-            System.out.print(enters[counter]);
-            spaces = String.format("%1$"+number_of_spaces[counter] +"s", "");
-
-            Node_T main_node = queue.poll();
-            Node_T node_left = main_node.left;
-            if(node_left != null) {
-                System.out.print(spaces + node_left.name);
-                queue.add(node_left);
-            }
-
-            Node_T node_right = main_node.right;
-            if(node_right != null) {
-                System.out.print(spaces + node_right.name);
-                queue.add(node_right);
-            }
-        }
-    }
 }

@@ -29,15 +29,7 @@ public class DIY_printer_graph {
         System.out.print("\tWhat functionality do you want to run? ");
     }
 
-    public static void printFeedMenu(){
-        System.out.println("\tA. Add algorithm");
-        System.out.println("\tB. Remove algorithm");
-        System.out.println("\tC. List algorithms");
-        System.out.println("\tD. Search by timestamp (exact)");
-        System.out.println("\tE. Search by timestamp (range)\n");
-        System.out.println("\tF. Go back\n");
-        System.out.print("\tWhat functionality do you want to run? ");
-    }
+
 
     public static void printGraph(Graph graph){
         for(Node_G sn : graph.getListNodes()) {
