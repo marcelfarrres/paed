@@ -15,6 +15,8 @@ public class Node_T {
     public Node_T left;
     public Node_T right;
 
+    public boolean visited;
+
 
     public Node_T(int id, String name, String language, String cost, int timestamp) {
         this.id = id;
@@ -25,5 +27,7 @@ public class Node_T {
 
         this.left = null;
         this.right = null;
+
+        this.visited = false;
     }
 }

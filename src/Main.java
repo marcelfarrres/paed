@@ -13,7 +13,7 @@ import java.util.*;
 public class Main  {
 
 
-    public static final String FILE_NAME_GRAPH = "dagS";
+    public static final String FILE_NAME_GRAPH = "FileXL";
     public static final String FILE_NAME_TREE = "treeXXS";
 
     public static void main(String[] args) throws IOException {
@@ -27,6 +27,7 @@ public class Main  {
         char feed_menu_option = 'p';
         String[] newNode_T = new String[5];
         int eraseID = 0;
+        int timestamp_main = 0;
 
         //----------------------------------------------initialize the graph
         ReadFile_G file_G = new ReadFile_G(FILE_NAME_GRAPH);
@@ -104,10 +105,12 @@ public class Main  {
 
                                 break;
                             case 'C':
-                                //code
+                                tree.printTreeNodes(tree.superiorNode);
                                 break;
                             case 'D':
-                                //code
+                                System.out.print("\nEnter the timestamp to search for: ");
+                                timestamp_main = scanner.nextInt();
+                                tree.searchForNode(tree.superiorNode, timestamp_main);
                                 break;
                             case 'E':
                                 break;

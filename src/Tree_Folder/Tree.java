@@ -24,7 +24,7 @@ public class Tree {
 
     public void addNode(Node_T sourceNode, Node_T NodeToIntroduce){
         //we first choose the direction (left, right) depending of the ID of the Node
-        if(NodeToIntroduce.id < sourceNode.id){
+        if(NodeToIntroduce.timestamp < sourceNode.timestamp){
             //then, depending on if it has a value we introduce the new node or not
             if(sourceNode.left == null){
                 sourceNode.left = NodeToIntroduce;
@@ -91,6 +91,36 @@ public class Tree {
         erased_node.language = final_node.language;
     }
 
+    //-----------------------------------------------------------------SHOW SORTED TREE
+
+
+    public void printTreeNodes(Node_T node){
+        if(node.left != null){
+            printTreeNodes(node.left);
+        }
+        System.out.println(node.timestamp);
+        if(node.right != null){
+            printTreeNodes(node.right);
+        }
+    }
+
+    //-----------------------------------------------------------------SEARCH FOR A NODE
+
+    public void searchForNode(Node_T node, int time){
+        if(node.timestamp < time){
+            //then, depending on if it has a value we introduce the new node or not
+
+                searchForNode(node.left, time);
+
+        }else if(node.timestamp > time){
+
+                searchForNode(node.right, time);
+
+        }else {
+            System.out.println("An algorithm was found... " + node.id + ") " + node.name);
+        }
+    }
+
     //-----------------------------------------------------------------PRINT_TREE
     private void print2DUtil(Node_T root, int space)
     {
@@ -109,7 +139,7 @@ public class Tree {
         System.out.print("\n");
         for (int i = totalNodes; i < space; i++)
             System.out.print(" ");
-        System.out.print(root.id + "\n");
+        System.out.print(root.timestamp + "\n");
 
         // Process left child
         print2DUtil(root.left, space);
