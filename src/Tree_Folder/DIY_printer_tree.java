@@ -1,5 +1,7 @@
 package Tree_Folder;
 
+import java.time.Instant;
+
 public class DIY_printer_tree {
 
     public DIY_printer_tree() {
@@ -18,4 +20,10 @@ public class DIY_printer_tree {
     public static void printAddNodeAtTheTree(){
         System.out.println("\tEnter algorithm's: identifier, name, language, cost & timestamp (ALL SEPARATED BY 1 SPACE)");
     }
+
+    public static void printNodeTime(Node_T node){
+        Instant instant = Instant.ofEpochSecond(node.timestamp);
+        System.out.println(node.id + ") " + node.name + ": " + node.language + ", " + node.cost + ": " + instant);
+    }
+
 }

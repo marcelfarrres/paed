@@ -82,7 +82,6 @@ public class Graph {
         Arrays.fill(visited, Boolean.FALSE);
     }
 
-
     //BFS algorithm------------------------------------------------------------------------------------------------------
     void BFS(Node_G node) {
         //create a linkedlist in order to store the nodes that will be analyzed in the future
@@ -301,7 +300,45 @@ public class Graph {
 
     //Helping with Networking--------------------------------------------------------------------------------------------
 
+    Node_G[][] walks;
+    int d[] = new int[];
 
+    public void setUpWalks(Node_G[][] nodes){
+        nodes = new Node_G[maximun][];
+        for(int i = 0; i < maximun; i++){
+            nodes[i] = new Node_G[maximun];
+        }
+    }
+
+    public void HelpingWithNetwork(Node_G start, Node_G end){
+        setUpWalks(walks);
+        dijkstra(start, end);
+    }
+
+    public void dijkstra(Node_G start, Node_G end){
+        Node_G current = start;
+        while()
+    }
+    function dijkstra (g: Graph, start: Node, end: Node) returns Walk
+    walks: List of the walks to each node from start
+    d: Array to store the distances from the start node to each node
+// We initialize d to 0 for the start node and infinity for the rest
+    current := start
+while there are nodes left to visit and end is not visited do
+            for each adj in g.adjacents(current) do
+            if ¬adj.visited then
+new := d[current] + g.edge(current, adj).weight()
+if d[adj] > new then
+    d[adj] := new
+            walks.update(adj, current)
+    end
+            end
+    end
+    current.visited := TRUE
+    current := minimum not visited value from d
+    end
+return walks.get(end)
+    end
 
 
 }

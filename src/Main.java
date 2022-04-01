@@ -9,12 +9,17 @@ import Tree_Folder.Tree;
 import java.io.*;
 import java.util.*;
 
+/**********************************
+ * THINGS TO FINISH
+ * TREE- FLIP the tree for option C
+ *
+ */
 
 public class Main  {
 
 
     public static final String FILE_NAME_GRAPH = "FileXL";
-    public static final String FILE_NAME_TREE = "treeXXS";
+    public static final String FILE_NAME_TREE = "treeL";
 
     public static void main(String[] args) throws IOException {
 
@@ -29,6 +34,7 @@ public class Main  {
         int eraseID = 0;
         int timestamp_main = 0;
 
+
         //----------------------------------------------initialize the graph
         ReadFile_G file_G = new ReadFile_G(FILE_NAME_GRAPH);
         Graph graph = file_G.getGraph();
@@ -40,7 +46,7 @@ public class Main  {
         //-------------------------------------------SCANNER FOR MAIN MENU
         System.out.println();
         Scanner scanner = new Scanner(System.in);
-        tree.print2D(tree.superiorNode);
+
 
 
         do {
@@ -92,7 +98,7 @@ public class Main  {
                                 newNode_T[4] = scanner.next();
                                 //add the node
                                 tree.addNode(tree.superiorNode, new Node_T(Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) ));
-                                tree.print2D(tree.superiorNode);
+                                System.out.println("\nSuccessfully added!\n");
 
 
                                 break;
@@ -101,7 +107,7 @@ public class Main  {
                                 System.out.print("\nEnter the algorithm's identifier: ");
                                 eraseID = scanner.nextInt();
                                 tree.eraseNode_T(tree.superiorNode, eraseID);
-                                tree.print2D(tree.superiorNode);
+                                System.out.println("\nSuccessfully erased!\n");
 
                                 break;
                             case 'C':

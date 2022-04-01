@@ -4,6 +4,7 @@ import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Edge_G;
 import Graph_Folder.Node_G;
 
+import java.time.Instant;
 import java.util.LinkedList;
 
 public class Tree {
@@ -12,7 +13,7 @@ public class Tree {
     public Node_T superiorNode;
     public int totalNodes;
 
-
+    //---------------------------------------------------------------------CONSTRUCTOR
     public Tree(Node_T superiorNode) {
         this.superiorNode = superiorNode;
 
@@ -20,8 +21,7 @@ public class Tree {
 
     }
 
-    //----------------------------------------------------------------------------ADDNODE - sorted by ID in order to easy to find
-
+    //---------------------------------------------------------------------ADDNODE
     public void addNode(Node_T sourceNode, Node_T NodeToIntroduce){
         //we first choose the direction (left, right) depending of the ID of the Node
         if(NodeToIntroduce.timestamp < sourceNode.timestamp){
@@ -40,19 +40,16 @@ public class Tree {
         }
     }
 
-    //-----------------------------------------------------------------ERASE NODE
-
+    //---------------------------------------------------------------------ERASE NODE
     public Node_T eraseNode_T(Node_T node , int id){
 
-        if(node.id > id){
-            //if the id is smaller than the one we are analysing we recursive call using left side
-            eraseNode_T(node.left, id);
-        }else if (node.id < id){
-            //if the id is bigger, we go to the right side of the node
-            eraseNode_T(node.right, id);
+        if(node.id != id){
+            if(node.left != null) eraseNode_T(node.left, id);
+            if(node.right != null) eraseNode_T(node.right,  id);
         }else {
             //if the id is equal we have to remove it
             if(node.left == null && node.right == null){
+
                 node = null;
             }else if(node.right != null){
                 changeNodes(successor(node), node);
@@ -91,39 +88,31 @@ public class Tree {
         erased_node.language = final_node.language;
     }
 
-    //-----------------------------------------------------------------SHOW SORTED TREE
-
-
+    //---------------------------------------------------------------------SHOW SORTED TREE
     public void printTreeNodes(Node_T node){
         if(node.left != null){
             printTreeNodes(node.left);
         }
-        System.out.println(node.timestamp);
+        DIY_printer_tree.printNodeTime(node);
         if(node.right != null){
             printTreeNodes(node.right);
         }
     }
 
-    //-----------------------------------------------------------------SEARCH FOR A NODE
-
+    //---------------------------------------------------------------------SEARCH FOR A NODE
     public void searchForNode(Node_T node, int time){
-        if(node.timestamp < time){
-            //then, depending on if it has a value we introduce the new node or not
-
+        if(node.timestamp > time){
                 searchForNode(node.left, time);
 
-        }else if(node.timestamp > time){
-
+        }else if(node.timestamp < time){
                 searchForNode(node.right, time);
-
         }else {
             System.out.println("An algorithm was found... " + node.id + ") " + node.name);
         }
     }
 
-    //-----------------------------------------------------------------PRINT_TREE
-    private void print2DUtil(Node_T root, int space)
-    {
+    //----------------------------------------------------------------------PRINT_TREE
+    private void print2DUtil(Node_T root, int space) {
         // Base case
         if (root == null)
             return;
@@ -139,20 +128,15 @@ public class Tree {
         System.out.print("\n");
         for (int i = totalNodes; i < space; i++)
             System.out.print(" ");
-        System.out.print(root.timestamp + "\n");
+        System.out.print(root.id + ") " + root.timestamp + "\n");
 
         // Process left child
         print2DUtil(root.left, space);
     }
-    // Wrapper over print2DUtil()
-    public void print2D(Node_T root)
-    {
+
+    public void print2D(Node_T root) {
         // Pass initial space count as 0
         print2DUtil(root, 0);
     }
-
-
-
-
 
 }
