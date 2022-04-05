@@ -14,6 +14,9 @@ public class Graph {
     //declaration of the stack that will be used in the drama option
     Stack<Node_G> stack = new Stack<Node_G>();
 
+
+
+
     //constructor of the graph
     public Graph(int total_users) {
         this.maximun = (total_users * 4) ;
@@ -300,45 +303,74 @@ public class Graph {
 
     //Helping with Networking--------------------------------------------------------------------------------------------
 
-    Node_G[][] walks;
-    int d[] = new int[];
+    //declaration of the variables used in the option D
+    ArrayList<Node_G>[] walks;
+    int []d ;
 
-    public void setUpWalks(Node_G[][] nodes){
-        nodes = new Node_G[maximun][];
+    public void setUpWalksAndD(){
+        d = new int[maximun];
+        walks = new ArrayList[maximun];
         for(int i = 0; i < maximun; i++){
-            nodes[i] = new Node_G[maximun];
+            walks[i] = new ArrayList<Node_G>();
+            d[i] = 2147483647;//max int value
         }
     }
 
-    public void HelpingWithNetwork(Node_G start, Node_G end){
-        setUpWalks(walks);
-        dijkstra(start, end);
+    public void HelpingWithNetwork(int start, int end){
+        setUpWalksAndD();
+        ArrayList<Node_G> final_list = dijkstra(listNodes[start], listNodes[end]);
+        for (Node_G name : final_list) {
+            System.out.println(name.getId());
+        }
     }
 
-    public void dijkstra(Node_G start, Node_G end){
+    public ArrayList<Node_G> dijkstra(Node_G start, Node_G end){
+
         Node_G current = start;
-        while()
+        for(int i = 0; i < maximun; i++){
+
+            if(listNodes[i] != null && !visited[i]){
+
+                for(Edge_G adj: current.getEdges()){
+                    if(!visited[adj.getFollowing().getId()]){
+                        int possible = d[current.getId()] + adj.getInteractions();
+                        if(d[adj.getFollowing().getId()] > possible){
+                            d[adj.getFollowing().getId()] = possible;
+                            walks[current.getId()].add(adj.getFollowing());
+                        }
+                    }
+                }
+                visited[current.getId()] = true;
+                current = getMinimunNode();
+
+            }
+        }
+        int o = 0;
+        for(ArrayList<Node_G> listnode: walks) {
+            if (listNodes[o] != null) {
+                System.out.println("START: " + start.getId() + " -> END: " + listNodes[o].getId());
+                for (Node_G nodee : listnode) System.out.println(" \t\t" + nodee.getId());
+
+            }
+            o++;
+        }
+        return walks[end.getId()];
     }
-    function dijkstra (g: Graph, start: Node, end: Node) returns Walk
-    walks: List of the walks to each node from start
-    d: Array to store the distances from the start node to each node
-// We initialize d to 0 for the start node and infinity for the rest
-    current := start
-while there are nodes left to visit and end is not visited do
-            for each adj in g.adjacents(current) do
-            if ¬adj.visited then
-new := d[current] + g.edge(current, adj).weight()
-if d[adj] > new then
-    d[adj] := new
-            walks.update(adj, current)
-    end
-            end
-    end
-    current.visited := TRUE
-    current := minimum not visited value from d
-    end
-return walks.get(end)
-    end
+
+    public Node_G getMinimunNode(){
+        int j=0;
+        int mindis = 0;
+        for (int i = 0; i < d.length; i++) {
+            if (!visited[i]){
+                if(d[i]<mindis){
+                    mindis=d[i];
+                    j=i;
+                }
+            }
+        }
+        return listNodes[j];
+    }
+
 
 
 }

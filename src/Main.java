@@ -18,7 +18,7 @@ import java.util.*;
 public class Main  {
 
 
-    public static final String FILE_NAME_GRAPH = "FileXL";
+    public static final String FILE_NAME_GRAPH = "FileM";
     public static final String FILE_NAME_TREE = "treeL";
 
     public static void main(String[] args) throws IOException {
@@ -74,7 +74,7 @@ public class Main  {
                                 System.out.println();
                                 break;
                             case 'D':
-                                //code
+                                graph.HelpingWithNetwork(15,276);
                                 break;
 
                         }
