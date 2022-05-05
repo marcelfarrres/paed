@@ -9,15 +9,13 @@ public class DIY_printer_graph {
         System.out.print(".* LinkedTree *.");
         System.out.println(" ");
         System.out.println("1. Followers (Graphs)");
-        System.out.println("2.  Feed (Trees)");
-        System.out.println("3. TO BE SPECIFIED");
+        System.out.println("2. Feed (Trees)");
+        System.out.println("3. Canvas (R-Trees)");
         System.out.println("4. TO BE SPECIFIED");
         System.out.println(" ");
         System.out.println("5. Exit");
         System.out.println(" ");
         System.out.print("Choose an option: ");
-
-
     }
 
     public static void printFollowersMenu(){
