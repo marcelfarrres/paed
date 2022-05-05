@@ -2,6 +2,7 @@ import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
 import RTree_Folder.DIY_printer_r_tree;
+import Table_Folder.DIY_printer_table;
 import Tree_Folder.DIY_printer_tree;
 import Tree_Folder.Node_T;
 import Tree_Folder.ReadFile_T;
@@ -194,10 +195,47 @@ public class Main  {
                     }while(circle_menu_option != 'F');
                     break;
                 case 4:
-                    //code
+                    do{
+                        DIY_printer_table.printBusinessMenu();
+                        business_menu_option = scanner.next().charAt(0);
+
+                        switch (business_menu_option){
+                            case 'A':
+                                System.out.println("Enter the name of the business to add: ");
+                                String name = scanner.nextLine();
+                                System.out.println("Enter the day of the week they are interested in: ");
+                                String day = scanner.nextLine();
+                                System.out.println("Enter the price they are willing to pay, in euros: ");
+                                int price = scanner.nextInt();
+
+                                //create business
+
+                                System.out.println("The business has been correctly added to the advertising management system.");
+                                break;
+                            case 'B':
+                                System.out.println("Enter the name of the business to delete: ");
+                                String deletename = scanner.nextLine();
+
+                                //delete business
+
+                                System.out.println("The business has been correctly deleted from the advertising management system.");
+                                break;
+                            case 'C':
+                                System.out.println("Enter the name of the business to query: ");
+                                String queryname = scanner.nextLine();
+
+                                //print the business specified
+
+                                break;
+                            case 'D':
+                                System.out.println("Generating histogram...");
+
+                                //generate histogram
+
+                                break;
+                        }
+                    }while(business_menu_option != 'E');
                     break;
-
-
             }
 
         }while(main_menu_option != 5);
