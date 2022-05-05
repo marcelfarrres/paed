@@ -1,6 +1,7 @@
 import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
+import RTree_Folder.DIY_printer_r_tree;
 import Tree_Folder.DIY_printer_tree;
 import Tree_Folder.Node_T;
 import Tree_Folder.ReadFile_T;
@@ -33,6 +34,12 @@ public class Main  {
         String[] newNode_T = new String[5];
         int eraseID = 0;
         int timestamp_main = 0;
+
+        //circle option
+        char circle_menu_option = 'p';
+
+        //business option
+        char business_menu_option = 'p';
 
 
         //----------------------------------------------initialize the graph
@@ -125,7 +132,66 @@ public class Main  {
                     }while (feed_menu_option != 'F');
                     break;
                 case 3:
-                    //code
+                    do{
+                        DIY_printer_r_tree.printCircleMenu();
+                        circle_menu_option = scanner.next().charAt(0);
+
+                        switch (circle_menu_option){
+                            case 'A':
+                                System.out.println("Enter the X coordinate of the circle's center: ");
+                                float xcord = scanner.nextFloat();
+                                System.out.println("Enter the Y coordinate of the circle's center: ");
+                                float ycord = scanner.nextFloat();
+                                System.out.println("Enter the circle's radius: ");
+                                float radius = scanner.nextFloat();
+                                System.out.println("Enter the circle's color: ");
+                                String color = scanner.nextLine();
+
+                                //add circle to the canvas
+
+                                System.out.println("The circle was correctly added to the canvas.");
+                                break;
+                            case 'B':
+                                System.out.println("Enter the X coordinate of the circle's center: ");
+                                float deleteXcord = scanner.nextFloat();
+                                System.out.println("Enter the Y coordinate of the circle's center: ");
+                                float deleteYcord = scanner.nextFloat();
+
+                                //remove circle from canvas
+
+                                System.out.println("The circle was correctly removed from the canvas.");
+                                break;
+                            case 'C':
+                                System.out.println("Generating the canvas visualization...");
+
+                                //generate canvas visualizer
+
+                                break;
+                            case 'D':
+                                System.out.println("Enter the rectangle's first point (X,Y): ");
+                                String firstPoint = scanner.nextLine();
+                                System.out.println("Enter the rectangle's second point (X,Y): ");
+                                String secondPoint = scanner.nextLine();
+
+                                //print circles in the area
+
+                                break;
+                            case 'E':
+                                System.out.println("Enter the X coordinate of the search circle's center: ");
+                                float search_xcord = scanner.nextFloat();
+                                System.out.println("Enter the Y coordinate of the search circle's center: ");
+                                float search_ycord = scanner.nextFloat();
+                                System.out.println("Enter the search circle's radius: ");
+                                float search_radius = scanner.nextFloat();
+                                System.out.println("Enter the search circle's color: ");
+                                String search_color = scanner.nextLine();
+                                System.out.println("\nThe following circles are nearby and look similar:\n");
+
+                                //print circles that look familiar
+
+                                break;
+                        }
+                    }while(circle_menu_option != 'F');
                     break;
                 case 4:
                     //code
