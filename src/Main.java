@@ -1,7 +1,6 @@
 import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
-import Table_Folder.DIY_printer_table;
 import Tree_Folder.DIY_printer_tree;
 import Tree_Folder.Node_T;
 import Tree_Folder.ReadFile_T;
@@ -89,6 +88,7 @@ public class Main  {
 
                         switch (feed_menu_option) {
                             case 'A':
+
                                 DIY_printer_tree.printAddNodeAtTheTree();
 
                                 newNode_T[0] = scanner.next();
@@ -99,8 +99,11 @@ public class Main  {
                                 //add the node
                                 tree.addNode(tree.superiorNode, new Node_T(Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) ));
                                 System.out.println("\nSuccessfully added!\n");
+
+
                                 break;
                             case 'B':
+
                                 System.out.print("\nEnter the algorithm's identifier: ");
                                 eraseID = scanner.nextInt();
                                 tree.eraseNode_T(tree.superiorNode, eraseID);
@@ -115,59 +118,24 @@ public class Main  {
                                 timestamp_main = scanner.nextInt();
                                 tree.searchForNode(tree.superiorNode, timestamp_main);
                                 break;
+                            case 'E':
+                                break;
+
                         }
-                    }while (feed_menu_option != 'E');
+                    }while (feed_menu_option != 'F');
                     break;
                 case 3:
                     //code
                     break;
                 case 4:
-                    do{
-                        DIY_printer_table.printBusinessMenu();
-                        feed_menu_option = scanner.next().charAt(0);
-
-                        switch (feed_menu_option) {
-                            case 'A':
-                                System.out.println("Enter the name of the business to add: ");
-                                String name = scanner.nextLine();
-                                System.out.println("Enter the day of the week they are interested in: ");
-                                String day = scanner.nextLine();
-                                System.out.println("Enter the price they are willing to pay, in euros: ");
-                                int price = scanner.nextInt();
-
-                                //add the business
-
-                                System.out.println("The business has been correctly added to the advertising management system.");
-                                break;
-
-                            case 'B':
-                                System.out.println("Enter the name of the business to delete: ");
-                                name = scanner.nextLine();
-
-                                //delete business
-
-                                System.out.println("The business has been correctly deleted from the advertising management system.");
-                                break;
-
-                            case 'C':
-                                System.out.println("Enter the name of the business to query: ");
-                                name = scanner.nextLine();
-
-                                //list the business
-
-                                break;
-
-                            case 'D':
-                                System.out.println("Generating histogram...");
-
-                                //generate the histogram
-
-                                break;
-                        }
-                    }while(feed_menu_option != 'E');
+                    //code
                     break;
+
+
             }
+
         }while(main_menu_option != 5);
     }
+
 }
 

@@ -12,13 +12,14 @@ public class Tree {
 
     public Node_T superiorNode;
     public int totalNodes;
-
+    public int counterfeed;
     //---------------------------------------------------------------------CONSTRUCTOR
     public Tree(Node_T superiorNode) {
         this.superiorNode = superiorNode;
 
         this.totalNodes = 0;
 
+        this.counterfeed = 0;
     }
 
     //---------------------------------------------------------------------ADDNODE
@@ -108,35 +109,28 @@ public class Tree {
                 searchForNode(node.right, time);
         }else {
             System.out.println("An algorithm was found... " + node.id + ") " + node.name);
+
         }
     }
 
-    //----------------------------------------------------------------------PRINT_TREE
-    private void print2DUtil(Node_T root, int space) {
-        // Base case
-        if (root == null)
-            return;
+    //----------------------------------------------------------------------SEARCH A RANGE
 
-        // Increase distance between levels
-        space += totalNodes;
 
-        // Process right child first
-        print2DUtil(root.right, space);
+    public void searchARange(Node_T node, int min, int max){
+        if(node != null && node.timestamp > min && node.timestamp > max){
+            searchARange(node.left, min, max);
 
-        // Print current node after space
-        // count
-        System.out.print("\n");
-        for (int i = totalNodes; i < space; i++)
-            System.out.print(" ");
-        System.out.print(root.id + ") " + root.timestamp + "\n");
+        }else if(node != null && node.timestamp < max && node.timestamp < min){
+            searchARange(node.right, min, max);
 
-        // Process left child
-        print2DUtil(root.left, space);
-    }
+        }else {
+            counterfeed++;
+            System.out.println( node.id + ") " + node.name +" -> " +node.timestamp);
 
-    public void print2D(Node_T root) {
-        // Pass initial space count as 0
-        print2DUtil(root, 0);
+            if(node.left != null) searchARange(node.left, min, node.timestamp);
+
+            if(node.right != null) searchARange(node.right, node.timestamp, max);
+        }
     }
 
 }
