@@ -1,6 +1,6 @@
 package RTree_Folder;
 
-public class Point_R {
+public class Point_R extends figure {
 
     public float x_coor;
     public float y_coor;
