@@ -13,4 +13,21 @@ public class Point_R extends figure {
         this.radius = radius;
         this.color_RGB = color_RGB;
     }
+
+    public Point_R(Point_R other) {
+        this.x_coor = other.x_coor;
+        this.y_coor = other.y_coor;
+        this.radius = other.radius;
+        this.color_RGB = other.color_RGB;
+    }
+
+    @Override
+    protected Point_R getMinPoint() {
+        return this;
+    }
+
+    @Override
+    protected Point_R getMaxPoint() {
+        return this;
+    }
 }
