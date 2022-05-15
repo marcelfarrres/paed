@@ -79,8 +79,17 @@ public class rectangle_R extends figure{
     }
 
     private double checkIncrease(Point_R point) {
-        //TODO
-        return 0;
+
+        double[] aux_min = new double[2];
+        double[] aux_max = new double[2];
+
+        aux_min[0] = Math.min(this.min_point.x_coor, point.x_coor);
+        aux_min[1] = Math.min(this.min_point.y_coor,  point.y_coor);
+        aux_max[0] = Math.max(this.max_point.x_coor, point.x_coor);
+        aux_max[1] = Math.max(this.max_point.y_coor, point.y_coor);
+
+        //returns base * height
+        return (aux_max[0] - aux_min[0]) * (aux_max[1] - aux_min[1]);
     }
 
 
