@@ -1,24 +1,49 @@
 package Table_Folder;
 
+import java.util.ArrayList;
+
 public class Table {
 
-    private Node_TB[] nodes_list;
+    private ArrayList<Node_TB>[] nodes_list;
     private int num_users;
 
     public Table(int num_users) {
-        this.nodes_list = new Node_TB[num_users];
+        int [] nodes = new int[20];
+        nodes_list = new ArrayList[num_users ];
+        for(int i = 0; i < num_users; i++) {
+            this.nodes_list[i] = new ArrayList <Node_TB>();
+        }
         this.num_users = num_users ;
     }
 
-    //Aclaration: the price is always 6 digit long, otherwise we should use a forloop using the number of digits
-    private int getKey(String name){
-        return ( % 100) + ((price % 10000)/100) + (price / 10000);
+    public void addBusiness(String name, String day, int price){
+        Business newBusiness = new Business(name, day, price);
+        int key = getKey(name);
+        addNode(newBusiness, key);
     }
 
-    public void addNode(String name, String day, int price){
-        Node_TB newNode = new Node_TB(name, day, price);
-        int newKey = getKey(price);
+    private void addNode(Business business, int key){
+
+
+        if(key < num_users){
+            System.out.println(business.name + " with the key: " + key);
+            this.nodes_list[key - 1].add(new Node_TB(business, key));
+        }else{
+            System.out.print(key + "/2 = " + key/2 + "-> " );
+            addNode(business, key/2);
+        }
+
 
 
     }
+
+    private int getKey(String name) {
+        int hash = 0;
+        for (int i = 0; i < name.length(); i++) {
+            hash += (name.charAt(i) * i);
+        }
+        return hash % this.num_users;
+    }
+
+
 }

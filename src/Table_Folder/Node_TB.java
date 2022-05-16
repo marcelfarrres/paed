@@ -2,14 +2,12 @@ package Table_Folder;
 
 public class Node_TB {
 
-    public String name;
-    public String day;
-    public int price;
+    public Business business;
+    public int key;
 
-    public Node_TB(String name, String day, int price) {
-        this.name = name;
-        this.day = day;
-        this.price = price;
+    public Node_TB(Business business, int key ) {
+        this.business = business;
+        this.key = key;
     }
 
 

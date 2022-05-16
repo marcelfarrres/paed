@@ -72,8 +72,10 @@ public class rectangle_R extends figure{
         for(Point_R single_point : restOfPoints){
             if(parent1.checkIncrease(single_point) < parent2.checkIncrease(single_point)){
                 parent1.addDescendant(single_point);
+                parent1.increaseArea(single_point);
             }else{
                 parent2.addDescendant(single_point);
+                parent2.increaseArea(single_point);
 
             }
         }
