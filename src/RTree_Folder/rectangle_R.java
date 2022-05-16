@@ -61,6 +61,7 @@ public class rectangle_R extends figure{
     }
 
     private void split() {
+        /*
         rectangle_R parent1;
         rectangle_R parent2;
         Point_R[] points = findTheFurthestPoints();
@@ -82,6 +83,8 @@ public class rectangle_R extends figure{
 
 
 
+
+         */
     }
 
     private rectangle_R findBestDescendant(Point_R point) {

@@ -5,15 +5,15 @@ import java.util.ArrayList;
 public class Table {
 
     private ArrayList<Node_TB>[] nodes_list;
-    private int num_users;
+    public int total_business;
 
-    public Table(int num_users) {
+    public Table(int total_business) {
         int [] nodes = new int[20];
-        nodes_list = new ArrayList[num_users ];
-        for(int i = 0; i < num_users; i++) {
+        nodes_list = new ArrayList[total_business];
+        for(int i = 0; i < total_business; i++) {
             this.nodes_list[i] = new ArrayList <Node_TB>();
         }
-        this.num_users = num_users ;
+        this.total_business = total_business;
     }
 
     public void addBusiness(String name, String day, int price){
@@ -22,28 +22,41 @@ public class Table {
         addNode(newBusiness, key);
     }
 
+    /**
+     - As the Key can be bigger than total_business, we reduce it so it fits in a recursive way,
+     that is why we have 2 functions: addBusiness and addNode, so we recursively call addNode
+     reducing the Key.
+     */
     private void addNode(Business business, int key){
 
-
-        if(key < num_users){
-            System.out.println(business.name + " with the key: " + key);
-            this.nodes_list[key - 1].add(new Node_TB(business, key));
+        if(key < total_business){
+            //System.out.println(business.name + " with the key: " + key);
+            this.nodes_list[key ].add(new Node_TB(business, key));
         }else{
-            System.out.print(key + "/2 = " + key/2 + "-> " );
+            //System.out.print(key + "/2 = " + key/2 + "-> " );
             addNode(business, key/2);
         }
-
-
-
     }
 
+    /**
+    - This function returns a Key with the same digits as the T0tal users, for example is totaBusiness is: 323,
+     a possible key is 234, 003, 986, 098...
+     */
     private int getKey(String name) {
-        int hash = 0;
+        int key = 0;
         for (int i = 0; i < name.length(); i++) {
-            hash += (name.charAt(i) * i);
+            key += (name.charAt(i) * i);
         }
-        return hash % this.num_users;
+        return key % ((int) (Math.pow(10,String.valueOf(total_business).length())));
     }
 
+    public Business getBusiness(String name){
+
+        int key = getKey(name);
+        while(key > total_business){
+            key = key/2;
+        }
+        return nodes_list[key].get(0).business;
+    }
 
 }

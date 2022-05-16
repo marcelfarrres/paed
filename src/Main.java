@@ -3,6 +3,8 @@ import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
 import RTree_Folder.DIY_printer_r_tree;
 import Table_Folder.DIY_printer_table;
+import Table_Folder.ReadFile_TB;
+import Table_Folder.Table;
 import Tree_Folder.DIY_printer_tree;
 import Tree_Folder.Node_T;
 import Tree_Folder.ReadFile_T;
@@ -22,6 +24,7 @@ public class Main  {
 
     public static final String FILE_NAME_GRAPH = "FileM";
     public static final String FILE_NAME_TREE = "treeL";
+    private static final String FILE_NAME_TABLE = "tablesS";
 
     public static void main(String[] args) throws IOException {
 
@@ -50,6 +53,10 @@ public class Main  {
         //----------------------------------------------initialize the tree
         ReadFile_T file_T = new ReadFile_T(FILE_NAME_TREE);
         Tree tree = file_T.getTree();
+
+        //----------------------------------------------initialize the table
+        ReadFile_TB file_tb = new ReadFile_TB(FILE_NAME_TABLE);
+        Table table = file_tb.getTable();
 
         //-------------------------------------------SCANNER FOR MAIN MENU
         System.out.println();
