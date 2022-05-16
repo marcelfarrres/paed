@@ -21,8 +21,9 @@ public class rectangle_R extends figure{
         addDescendant(same_point);
     }
 
-    private void addDescendant(Point_R point) {
+    private void addDescendant(figure point) {
         descendants.add(point);
+
     }
 
 
@@ -60,7 +61,25 @@ public class rectangle_R extends figure{
     }
 
     private void split() {
-        // TODO
+        rectangle_R parent1;
+        rectangle_R parent2;
+        Point_R[] points = findTheFurthestPoints();
+        parent1 = new rectangle_R(points[0]);
+        parent2 = new rectangle_R(points[1]);
+
+        ArrayList<Point_R> restOfPoints = getRestOfPoints(points);
+
+        for(Point_R single_point : restOfPoints){
+            if(parent1.checkIncrease(single_point) < parent2.checkIncrease(single_point)){
+                parent1.addDescendant(single_point);
+            }else{
+                parent2.addDescendant(single_point);
+
+            }
+        }
+
+
+
     }
 
     private rectangle_R findBestDescendant(Point_R point) {
