@@ -6,7 +6,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 
 public class ReadFile_R {
-    private Table table;
+    private RTree rTree;
 
     //constructor + read the file
     public ReadFile_R(String Filename) throws IOException {
@@ -16,20 +16,26 @@ public class ReadFile_R {
 
         //we define a variable to store the info of a user all in the same String
         String str;
-        int numBusiness = 0;
+        int numColors = 0;
 
         //read the number of users and pass to "int"
         String index_loop = in.readLine();
-        numBusiness = Integer.parseInt(index_loop);
+        numColors = Integer.parseInt(index_loop);
 
 
         //we define an array of strings to store the all the user info provided
         //uis = User Info Separated
         String[] uis;
 
-        table = new Table(numBusiness);
+        //read the first point of the file
+        str = in.readLine();
+        uis = str.split(";");
+        Point_R firstPoint = new Point_R(new Point_R(Float.parseFloat(uis[0]), Float.parseFloat(uis[1]), Float.parseFloat(uis[2]), uis[3]));
 
-        for (int i = 0; i < numBusiness - 1; i++) {
+        //Now we can create the Rtree using the previus node
+        rTree = new RTree(numColors, new rectangle_R(firstPoint));
+
+        for (int i = 0; i < numColors - 1; i++) {
 
             //we scan a user and all his info separated by ";"
             str = in.readLine();
@@ -37,12 +43,12 @@ public class ReadFile_R {
             uis = str.split(";");
 
             //insert
-            table.addBusiness(uis[0], uis[1], Integer.parseInt(uis[2]));
+            rTree.superiorRectangle.insertPoint_R(new Point_R(Float.parseFloat(uis[0]), Float.parseFloat(uis[1]), Float.parseFloat(uis[2]), uis[3]));
         }
         in.close();
     }
 
-    public Table getTable() {
-        return table;
+    public RTree getRTree() {
+        return rTree;
     }
 }

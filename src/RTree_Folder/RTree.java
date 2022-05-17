@@ -2,21 +2,12 @@ package RTree_Folder;
 
 public class RTree {
 
-    private rectangle_R superiorRectangle;
+    public rectangle_R superiorRectangle;
 
+    private int numColors;
 
-    public void insertPoint_R(Point_R newPoint_R){
-        if(superiorRectangle == null){
-            superiorRectangle = new rectangle_R(newPoint_R);
-
-        }else{
-            superiorRectangle.insertPoint_R(newPoint_R);
-
-
-        }
-
+    public RTree( int numColors, rectangle_R superiorRectangle) {
+        this.superiorRectangle = superiorRectangle;
+        this.numColors = numColors;
     }
-
-
-
 }
