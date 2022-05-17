@@ -1,6 +1,10 @@
 package RTree_Folder;
+import RTree_Folder.Point_R;
 
 import java.util.ArrayList;
+
+import static java.lang.Math.pow;
+import static java.lang.Math.sqrt;
 
 public class rectangle_R extends figure{
     private final int MAX_NUMBER_OF_ELEMENTS = 3;
@@ -20,10 +24,26 @@ public class rectangle_R extends figure{
 
         addDescendant(same_point);
     }
+    public rectangle_R(rectangle_R rectangle){
+        min_point = rectangle.min_point;
+        max_point = rectangle.max_point;
 
-    private void addDescendant(figure point) {
-        descendants.add(point);
+        descendants = new ArrayList<>();
+        addDescendant(rectangle);
 
+    }
+
+    public static rectangle_R newRectFromFigure(figure figure) {
+        if (figure instanceof Point_R) {
+            return new rectangle_R((Point_R) figure);
+        }
+        return new rectangle_R((rectangle_R) figure);
+    }
+
+    private void addDescendant(figure figure) {
+        descendants.add(figure);
+        increaseArea(figure);
+        figure.parent = this;
     }
 
 
@@ -45,7 +65,6 @@ public class rectangle_R extends figure{
     }
 
 
-
     private void increaseArea(figure f) {
         this.min_point.x_coor = Math.min(f.getMinPoint().x_coor, min_point.x_coor);
         this.min_point.y_coor = Math.min(f.getMinPoint().y_coor, min_point.y_coor);
@@ -55,36 +74,72 @@ public class rectangle_R extends figure{
     }
 
 
-
     private boolean checkOverflow() {
         return descendants.size() > MAX_NUMBER_OF_ELEMENTS;
     }
 
     private void split() {
-        /*
+
         rectangle_R parent1;
         rectangle_R parent2;
-        Point_R[] points = findTheFurthestPoints();
-        parent1 = new rectangle_R(points[0]);
-        parent2 = new rectangle_R(points[1]);
+        figure[] figures = findTheFurthestFigures();
+        parent1 = newRectFromFigure(figures[0]);
+        parent2 = newRectFromFigure(figures[1]);
 
-        ArrayList<Point_R> restOfPoints = getRestOfPoints(points);
+        ArrayList<figure> restOfFigures = getRestOfFigures(figures);
 
-        for(Point_R single_point : restOfPoints){
-            if(parent1.checkIncrease(single_point) < parent2.checkIncrease(single_point)){
-                parent1.addDescendant(single_point);
-                parent1.increaseArea(single_point);
+        for(figure single_figure : restOfFigures){
+            if(parent1.checkIncrease(single_figure) < parent2.checkIncrease(single_figure)){
+                parent1.addDescendant(single_figure);
             }else{
-                parent2.addDescendant(single_point);
-                parent2.increaseArea(single_point);
-
+                parent2.addDescendant(single_figure);
             }
         }
 
+        //if you are in the root we'll do something else
+        if( this.parent != null) {
+            this.parent.descendants.remove(this);
+            this.parent.addDescendant(parent1);
+            this.parent.addDescendant(parent2);
+            this.parent = null;
+        }else{
+            this.descendants.clear();
+            this.addDescendant(parent1);
+            this.addDescendant(parent2);
+        }
 
+    }
 
+    private ArrayList<figure> getRestOfFigures(figure[] points) {
 
-         */
+        ArrayList<figure> restOfPoints = new ArrayList<>();
+        for(figure singleFig : this.descendants){
+            if(singleFig != points[0] && singleFig != points[1]){
+                restOfPoints.add(singleFig);
+            }
+        }
+        return restOfPoints;
+    }
+
+    private figure[] findTheFurthestFigures() {
+        figure [] Furthestfigures = new figure[2];
+        float biggestDistance = 0;
+        for(figure point1 : descendants){
+            for(figure point2: descendants){
+                if(getDistance(point1.getCenter(), point2.getCenter()) >= biggestDistance){
+                    biggestDistance = getDistance(point1.getCenter(), point2.getCenter());
+                    Furthestfigures[0] = point1;
+                    Furthestfigures[1] = point2;
+                }
+            }
+        }
+
+        return Furthestfigures;
+    }
+
+    private float getDistance(Point_R point1, Point_R point2) {
+
+        return (float) sqrt(pow((point2.x_coor - point1.x_coor), 2) + pow((point2.y_coor - point1.y_coor), 2));
     }
 
     private rectangle_R findBestDescendant(Point_R point) {
@@ -102,15 +157,15 @@ public class rectangle_R extends figure{
         return minRec;
     }
 
-    private double checkIncrease(Point_R point) {
+    private double checkIncrease(figure point) {
 
         double[] aux_min = new double[2];
         double[] aux_max = new double[2];
 
-        aux_min[0] = Math.min(this.min_point.x_coor, point.x_coor);
-        aux_min[1] = Math.min(this.min_point.y_coor,  point.y_coor);
-        aux_max[0] = Math.max(this.max_point.x_coor, point.x_coor);
-        aux_max[1] = Math.max(this.max_point.y_coor, point.y_coor);
+        aux_min[0] = Math.min(this.min_point.x_coor, point.getMinPoint().x_coor);
+        aux_min[1] = Math.min(this.min_point.y_coor,  point.getMinPoint().y_coor);
+        aux_max[0] = Math.max(this.max_point.x_coor, point.getMaxPoint().x_coor);
+        aux_max[1] = Math.max(this.max_point.y_coor, point.getMaxPoint().y_coor);
 
         //returns base * height
         return (aux_max[0] - aux_min[0]) * (aux_max[1] - aux_min[1]);
@@ -131,5 +186,11 @@ public class rectangle_R extends figure{
     @Override
     protected Point_R getMaxPoint() {
         return this.max_point;
+    }
+
+    @Override
+    protected Point_R getCenter() {
+        Point_R newPoint = new Point_R((max_point.x_coor + min_point.x_coor)/2, (max_point.y_coor + min_point.y_coor)/2, 0.0f, " ");
+        return max_point;
     }
 }

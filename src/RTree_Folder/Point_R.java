@@ -30,4 +30,9 @@ public class Point_R extends figure {
     protected Point_R getMaxPoint() {
         return this;
     }
+
+    @Override
+    protected Point_R getCenter() {
+        return this;
+    }
 }

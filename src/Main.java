@@ -2,6 +2,9 @@ import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
 import RTree_Folder.DIY_printer_r_tree;
+import RTree_Folder.RTree;
+import RTree_Folder.ReadFile_R;
+import RTree_Folder.Visialization_RTree;
 import Table_Folder.DIY_printer_table;
 import Table_Folder.ReadFile_TB;
 import Table_Folder.Table;
@@ -25,6 +28,7 @@ public class Main  {
     public static final String FILE_NAME_GRAPH = "FileM";
     public static final String FILE_NAME_TREE = "treeL";
     private static final String FILE_NAME_TABLE = "tablesS";
+    private static final String FILE_NAME_RTREE = "rtreeS";
 
     public static void main(String[] args) throws IOException {
 
@@ -53,6 +57,10 @@ public class Main  {
         //----------------------------------------------initialize the tree
         ReadFile_T file_T = new ReadFile_T(FILE_NAME_TREE);
         Tree tree = file_T.getTree();
+
+        //----------------------------------------------initialize the rtree
+        ReadFile_R readFile_r = new ReadFile_R(FILE_NAME_RTREE);
+        RTree rtree =readFile_r.getRTree();
 
         //----------------------------------------------initialize the table
         ReadFile_TB file_tb = new ReadFile_TB(FILE_NAME_TABLE);
@@ -171,8 +179,7 @@ public class Main  {
                                 break;
                             case 'C':
                                 System.out.println("Generating the canvas visualization...");
-
-                                //generate canvas visualizer
+                                Visialization_RTree.draw(rtree);
 
                                 break;
                             case 'D':

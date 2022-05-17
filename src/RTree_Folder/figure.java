@@ -3,7 +3,10 @@ package RTree_Folder;
 import java.util.ArrayList;
 
 public abstract class figure {
+    public rectangle_R parent;
+
 
     protected abstract Point_R getMinPoint();
     protected abstract Point_R getMaxPoint();
+    protected abstract Point_R getCenter();
 }
