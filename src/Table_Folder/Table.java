@@ -17,9 +17,43 @@ public class Table {
     }
 
     public void addBusiness(String name, String day, int price){
-        Business newBusiness = new Business(name, day, price);
-        int key = getKey(name);
-        addNode(newBusiness, key);
+
+        addNode(new Business(name, day, price), getKey(name));
+    }
+
+    public void deleteBusiness(String Name) {
+        deleteNode(getKey(Name));
+    }
+
+    private void deleteNode(int key){
+        if(key < total_business){
+            //System.out.println(business.name + " with the key: " + key);
+            for(Node_TB node : this.nodes_list[key]){
+                if(node.key == key){
+                    this.nodes_list[key].remove(node);
+                }
+            }
+        }else{
+           deleteNode(key/2);
+        }
+    }
+
+    public Business searchBusiness(String name){
+        return searchNode(getKey(name), null).business;
+    }
+
+    private Node_TB searchNode(int key, Node_TB node_ToReturn){
+        if(key < total_business){
+            for(Node_TB node : this.nodes_list[key]) {
+                if(node.key == key) {
+                    node_ToReturn = node;
+                }
+            }
+        }else{
+            searchNode(key/2, node_ToReturn);
+        }
+
+        return node_ToReturn;
     }
 
     /**

@@ -11,7 +11,7 @@ public class DIY_printer_graph {
         System.out.println("1. Followers (Graphs)");
         System.out.println("2. Feed (Trees)");
         System.out.println("3. Canvas (R-Trees)");
-        System.out.println("4. TO BE SPECIFIED");
+        System.out.println("4. Advertising (Tables)");
         System.out.println(" ");
         System.out.println("5. Exit");
         System.out.println(" ");

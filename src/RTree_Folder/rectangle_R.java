@@ -33,6 +33,7 @@ public class rectangle_R extends figure{
 
     }
 
+    //esta funcion escoge entre los dos constructors de arriba
     public static rectangle_R newRectFromFigure(figure figure) {
         if (figure instanceof Point_R) {
             return new rectangle_R((Point_R) figure);
@@ -98,11 +99,13 @@ public class rectangle_R extends figure{
 
         //if you are in the root we'll do something else
         if( this.parent != null) {
+            //splits a rectangle in 2 and removes the previous rectangle with overflow
             this.parent.descendants.remove(this);
             this.parent.addDescendant(parent1);
             this.parent.addDescendant(parent2);
             this.parent = null;
         }else{
+            //creates a new level between you the parents
             this.descendants.clear();
             this.addDescendant(parent1);
             this.addDescendant(parent2);
@@ -173,7 +176,6 @@ public class rectangle_R extends figure{
 
 
     private boolean isleaf() {
-        //check if its an instance of a class
         return descendants.get(0) instanceof Point_R;
 
     }
