@@ -154,12 +154,14 @@ public class Main  {
 
                         switch (circle_menu_option){
                             case 'A':
+                                String trash = scanner.nextLine();
                                 System.out.println("Enter the X coordinate of the circle's center: ");
                                 float xcord = scanner.nextFloat();
                                 System.out.println("Enter the Y coordinate of the circle's center: ");
                                 float ycord = scanner.nextFloat();
                                 System.out.println("Enter the circle's radius: ");
                                 float radius = scanner.nextFloat();
+                                trash = scanner.nextLine();
                                 System.out.println("Enter the circle's color: ");
                                 String color = scanner.nextLine();
 
@@ -168,6 +170,7 @@ public class Main  {
                                 System.out.println("The circle was correctly added to the canvas.");
                                 break;
                             case 'B':
+                                trash = scanner.nextLine();
                                 System.out.println("Enter the X coordinate of the circle's center: ");
                                 float deleteXcord = scanner.nextFloat();
                                 System.out.println("Enter the Y coordinate of the circle's center: ");
@@ -183,6 +186,7 @@ public class Main  {
 
                                 break;
                             case 'D':
+                                trash = scanner.nextLine();
                                 System.out.println("Enter the rectangle's first point (X,Y): ");
                                 String firstPoint = scanner.nextLine();
                                 System.out.println("Enter the rectangle's second point (X,Y): ");
@@ -192,12 +196,14 @@ public class Main  {
 
                                 break;
                             case 'E':
+                                trash = scanner.nextLine();
                                 System.out.println("Enter the X coordinate of the search circle's center: ");
                                 float search_xcord = scanner.nextFloat();
                                 System.out.println("Enter the Y coordinate of the search circle's center: ");
                                 float search_ycord = scanner.nextFloat();
                                 System.out.println("Enter the search circle's radius: ");
                                 float search_radius = scanner.nextFloat();
+                                trash = scanner.nextLine();
                                 System.out.println("Enter the search circle's color: ");
                                 String search_color = scanner.nextLine();
                                 System.out.println("\nThe following circles are nearby and look similar:\n");
@@ -215,6 +221,7 @@ public class Main  {
 
                         switch (business_menu_option){
                             case 'A':
+                                String trash = scanner.nextLine();
                                 System.out.println("Enter the name of the business to add: ");
                                 String name = scanner.nextLine();
                                 System.out.println("Enter the day of the week they are interested in: ");
@@ -227,14 +234,17 @@ public class Main  {
                                 System.out.println("The business has been correctly added to the advertising management system.");
                                 break;
                             case 'B':
+                                trash = scanner.nextLine();
                                 System.out.println("Enter the name of the business to delete: ");
                                 String deletename = scanner.nextLine();
+
 
                                 //delete business
 
                                 System.out.println("The business has been correctly deleted from the advertising management system.");
                                 break;
                             case 'C':
+                                trash = scanner.nextLine();
                                 System.out.println("Enter the name of the business to query: ");
                                 String queryname = scanner.nextLine();
 
@@ -256,4 +266,5 @@ public class Main  {
     }
 
 }
+
 
