@@ -33,6 +33,7 @@ public class Table {
                     this.nodes_list[key].remove(node);
                 }
             }
+
         }else{
            deleteNode(key/2);
         }
