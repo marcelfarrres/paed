@@ -240,7 +240,7 @@ public class Main  {
                                 String name = scanner.nextLine();
                                 System.out.print("Enter the day of the week they are interested in: ");
                                 String day = scanner.nextLine();
-                                System.out.print("Enter the price they are willing to pay, in euros: ");
+                                System.out.print("Enter the price they are willing to pay, in Euros: ");
                                 int price = scanner.nextInt();
 
                                 table.addBusiness(name, day, price);
@@ -280,5 +280,3 @@ public class Main  {
     }
 
 }
-
-
