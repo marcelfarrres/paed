@@ -28,11 +28,7 @@ public class Table {
     private void deleteNode(int key){
         if(key < total_business){
             //System.out.println(business.name + " with the key: " + key);
-            for(Node_TB node : this.nodes_list[key]){
-                if(node.key == key){
-                    this.nodes_list[key].remove(node);
-                }
-            }
+            this.nodes_list[key].removeIf(node -> node.key == key);
 
         }else{
            deleteNode(key/2);

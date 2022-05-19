@@ -1,5 +1,7 @@
 package RTree_Folder;
 
+import java.util.ArrayList;
+
 public class Point_R extends figure {
 
     public float x_coor;
@@ -34,5 +36,15 @@ public class Point_R extends figure {
     @Override
     protected Point_R getCenter() {
         return this;
+    }
+
+    @Override
+    protected void printFigure() {
+        System.out.println("\t\t" + this.color_RGB + " (" + this.x_coor + ", " + this.y_coor + ")" + " r= " + this.radius);
+    }
+
+    @Override
+    protected ArrayList<figure> getDescendants() {
+        return null;
     }
 }

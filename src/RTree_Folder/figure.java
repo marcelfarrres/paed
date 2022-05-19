@@ -9,4 +9,7 @@ public abstract class figure {
     protected abstract Point_R getMinPoint();
     protected abstract Point_R getMaxPoint();
     protected abstract Point_R getCenter();
+
+    protected abstract void printFigure();
+    protected abstract ArrayList<figure> getDescendants();
 }

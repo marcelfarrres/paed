@@ -1,10 +1,8 @@
 import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
-import RTree_Folder.DIY_printer_r_tree;
-import RTree_Folder.RTree;
-import RTree_Folder.ReadFile_R;
-import RTree_Folder.Visialization_RTree;
+import RTree_Folder.*;
+import Table_Folder.Business;
 import Table_Folder.DIY_printer_table;
 import Table_Folder.ReadFile_TB;
 import Table_Folder.Table;
@@ -155,14 +153,14 @@ public class Main  {
                         switch (circle_menu_option){
                             case 'A':
                                 String trash = scanner.nextLine();
-                                System.out.println("Enter the X coordinate of the circle's center: ");
+                                System.out.print("Enter the X coordinate of the circle's center: ");
                                 float xcord = scanner.nextFloat();
-                                System.out.println("Enter the Y coordinate of the circle's center: ");
+                                System.out.print("Enter the Y coordinate of the circle's center: ");
                                 float ycord = scanner.nextFloat();
-                                System.out.println("Enter the circle's radius: ");
+                                System.out.print("Enter the circle's radius: ");
                                 float radius = scanner.nextFloat();
                                 trash = scanner.nextLine();
-                                System.out.println("Enter the circle's color: ");
+                                System.out.print("Enter the circle's color: ");
                                 String color = scanner.nextLine();
 
                                 //add circle to the canvas
@@ -171,26 +169,36 @@ public class Main  {
                                 break;
                             case 'B':
                                 trash = scanner.nextLine();
-                                System.out.println("Enter the X coordinate of the circle's center: ");
+                                System.out.print("Enter the X coordinate of the circle's center: ");
                                 float deleteXcord = scanner.nextFloat();
-                                System.out.println("Enter the Y coordinate of the circle's center: ");
+                                System.out.print("Enter the Y coordinate of the circle's center: ");
                                 float deleteYcord = scanner.nextFloat();
 
                                 //remove circle from canvas
 
-                                System.out.println("The circle was correctly removed from the canvas.");
+                                System.out.print("The circle was correctly removed from the canvas.");
                                 break;
                             case 'C':
-                                System.out.println("Generating the canvas visualization...");
+                                System.out.print("Generating the canvas visualization...");
                                 Visialization_RTree.draw(rtree);
 
                                 break;
                             case 'D':
                                 trash = scanner.nextLine();
-                                System.out.println("Enter the rectangle's first point (X,Y): ");
-                                String firstPoint = scanner.nextLine();
-                                System.out.println("Enter the rectangle's second point (X,Y): ");
-                                String secondPoint = scanner.nextLine();
+                                System.out.print("Enter the rectangle's first point X: ");
+                                float firstPoint_X = scanner.nextFloat();
+                                System.out.print("Enter the rectangle's first point Y: ");
+                                float firstPoint_Y = scanner.nextFloat();
+                                System.out.print("Enter the rectangle's last point X: ");
+                                float lastPoint_X = scanner.nextFloat();
+                                System.out.print("Enter the rectangle's last point Y: ");
+                                float lastPoint_Y = scanner.nextFloat();
+
+                                Visialization_RTree.drawZone(rtree, firstPoint_X, firstPoint_Y, lastPoint_X , lastPoint_Y);
+                                rectangle_R newRec = new rectangle_R(new Point_R(firstPoint_X, firstPoint_Y, 99.99F, "color"));
+                                newRec.addDescendant( new Point_R(lastPoint_X , lastPoint_Y, 99.99F, "color"));
+
+                                rtree.superiorRectangle.searchArea(rtree.superiorRectangle, newRec);
 
                                 //print circles in the area
 
@@ -222,33 +230,33 @@ public class Main  {
                         switch (business_menu_option){
                             case 'A':
                                 String trash = scanner.nextLine();
-                                System.out.println("Enter the name of the business to add: ");
+                                System.out.print("Enter the name of the business to add: ");
                                 String name = scanner.nextLine();
-                                System.out.println("Enter the day of the week they are interested in: ");
+                                System.out.print("Enter the day of the week they are interested in: ");
                                 String day = scanner.nextLine();
-                                System.out.println("Enter the price they are willing to pay, in euros: ");
+                                System.out.print("Enter the price they are willing to pay, in euros: ");
                                 int price = scanner.nextInt();
 
-                                //create business
+                                table.addBusiness(name, day, price);
 
                                 System.out.println("The business has been correctly added to the advertising management system.");
                                 break;
                             case 'B':
                                 trash = scanner.nextLine();
-                                System.out.println("Enter the name of the business to delete: ");
+                                System.out.print("Enter the name of the business to delete: ");
                                 String deletename = scanner.nextLine();
 
-
-                                //delete business
+                                table.deleteBusiness(deletename);
 
                                 System.out.println("The business has been correctly deleted from the advertising management system.");
                                 break;
                             case 'C':
                                 trash = scanner.nextLine();
-                                System.out.println("Enter the name of the business to query: ");
+                                System.out.print("Enter the name of the business to query: ");
                                 String queryname = scanner.nextLine();
 
-                                //print the business specified
+                                Business selected = table.searchBusiness(queryname);
+                                System.out.println(selected.name + ", " +selected.date + ", " + selected.price );
 
                                 break;
                             case 'D':

@@ -9,6 +9,7 @@ import static java.lang.Math.sqrt;
 public class rectangle_R extends figure{
     private final int MAX_NUMBER_OF_ELEMENTS = 3;
 
+
     public Point_R min_point;
     public Point_R max_point;
 
@@ -41,7 +42,7 @@ public class rectangle_R extends figure{
         return new rectangle_R((rectangle_R) figure);
     }
 
-    private void addDescendant(figure figure) {
+    public void addDescendant(figure figure) {
         descendants.add(figure);
         increaseArea(figure);
         figure.parent = this;
@@ -180,6 +181,49 @@ public class rectangle_R extends figure{
 
     }
 
+    private boolean isleafV2(figure rec) {
+        return rec.getDescendants().get(0) instanceof Point_R;
+
+    }
+
+    //------------------------------------------------------------------------------------SEARCH BY AREA
+    public void searchArea(figure rec, rectangle_R area){
+
+        if(isleafV2(rec)){
+            for(figure fig : rec.getDescendants()) {
+                fig.printFigure();
+            }
+        }else{
+            ArrayList<figure> possible_descendants = findPossibleRectangles(rec, area);
+            for(figure single_figure : possible_descendants) {
+                searchArea(single_figure, area);
+            }
+        }
+    }
+
+    private ArrayList<figure> findPossibleRectangles(figure rec, rectangle_R area) {
+        ArrayList<figure> possible_descendants = new ArrayList<>();
+
+        for(figure des : rec.getDescendants()){
+            if(overlap(des, area)){
+                possible_descendants.add(des);
+            }
+        }
+        return possible_descendants;
+    }
+
+    private boolean overlap(figure one, figure two) {
+        if (one.getMaxPoint().y_coor < two.getMinPoint().y_coor
+                || one.getMinPoint().y_coor > two.getMaxPoint().y_coor) {
+            return false;
+        }
+        if (one.getMaxPoint().x_coor < two.getMinPoint().x_coor
+                || one.getMinPoint().x_coor > two.getMaxPoint().x_coor) {
+            return false;
+        }
+    }
+
+
     @Override
     protected Point_R getMinPoint() {
         return this.min_point;
@@ -193,6 +237,16 @@ public class rectangle_R extends figure{
     @Override
     protected Point_R getCenter() {
         Point_R newPoint = new Point_R((max_point.x_coor + min_point.x_coor)/2, (max_point.y_coor + min_point.y_coor)/2, 0.0f, " ");
-        return max_point;
+        return newPoint;
+    }
+
+    @Override
+    protected void printFigure() {
+        System.out.println("PRINTING RECTANGLE");
+    }
+
+    @Override
+    protected ArrayList<figure> getDescendants() {
+        return this.descendants;
     }
 }
