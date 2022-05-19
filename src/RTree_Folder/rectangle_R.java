@@ -1,10 +1,8 @@
 package RTree_Folder;
-import RTree_Folder.Point_R;
 
 import java.util.ArrayList;
 
-import static java.lang.Math.pow;
-import static java.lang.Math.sqrt;
+import static java.lang.Math.*;
 
 public class rectangle_R extends figure{
     private final int MAX_NUMBER_OF_ELEMENTS = 3;
@@ -14,6 +12,7 @@ public class rectangle_R extends figure{
     public Point_R max_point;
 
     public ArrayList<figure> descendants;
+
 
 
 
@@ -33,6 +32,8 @@ public class rectangle_R extends figure{
         addDescendant(rectangle);
 
     }
+
+    //------------------------------------------------------------------------------------ADD POINT
 
     //esta funcion escoge entre los dos constructors de arriba
     public static rectangle_R newRectFromFigure(figure figure) {
@@ -187,24 +188,30 @@ public class rectangle_R extends figure{
     }
 
     //------------------------------------------------------------------------------------SEARCH BY AREA
-    public void searchArea(figure rec, rectangle_R area){
+    public void searchByArea( rectangle_R area, RTree rtree){
 
-        if(isleafV2(rec)){
-            for(figure fig : rec.getDescendants()) {
-                fig.printFigure();
+
+        if(isleafV2(this)){
+            for(figure fig : this.getDescendants()) {
+                rtree.searchNumberMAX++;
+                if(fig.getMaxPoint().x_coor < area.max_point.x_coor && fig.getMaxPoint().y_coor < area.max_point.y_coor &&
+                        fig.getMinPoint().x_coor > area.min_point.x_coor && fig.getMinPoint().y_coor > area.min_point.y_coor) {
+                    fig.printFigure();
+                    rtree.searchNumber++;
+                }
             }
         }else{
-            ArrayList<figure> possible_descendants = findPossibleRectangles(rec, area);
+            ArrayList<figure> possible_descendants = findPossibleRectangles(area);
             for(figure single_figure : possible_descendants) {
-                searchArea(single_figure, area);
+                single_figure.searchByArea( area, rtree);
             }
         }
     }
 
-    private ArrayList<figure> findPossibleRectangles(figure rec, rectangle_R area) {
+    private ArrayList<figure> findPossibleRectangles(rectangle_R area) {
         ArrayList<figure> possible_descendants = new ArrayList<>();
 
-        for(figure des : rec.getDescendants()){
+        for(figure des : this.getDescendants()){
             if(overlap(des, area)){
                 possible_descendants.add(des);
             }
@@ -221,7 +228,25 @@ public class rectangle_R extends figure{
                 || one.getMinPoint().x_coor > two.getMaxPoint().x_coor) {
             return false;
         }
+        return true;
     }
+
+    //------------------------------------------------------------------------------------SEARCH SIMILAR TO A POINT
+
+    public void searchSimilar(Point_R point, float percentage, RTree rtree){
+        //create a rectangle using the criteria we got from the user and apply searchByArea
+        Point_R minPoint = new Point_R(point.x_coor - point.x_coor * percentage, point.y_coor - point.y_coor * percentage, point.radius, point.color_RGB);
+        Point_R maxPoint = new Point_R(point.x_coor + point.x_coor * percentage, point.y_coor + point.y_coor * percentage,  point.radius, point.color_RGB);
+        rectangle_R aproximationRec = new rectangle_R(point);
+        aproximationRec.addDescendant(minPoint);
+        aproximationRec.addDescendant(maxPoint);
+
+
+        searchByArea(aproximationRec, rtree);
+    }
+
+
+    //------------------------------------------------------------------------------------ERASE A POINT
 
 
     @Override

@@ -163,7 +163,7 @@ public class Main  {
                                 System.out.print("Enter the circle's color: ");
                                 String color = scanner.nextLine();
 
-                                //add circle to the canvas
+                                rtree.superiorRectangle.addDescendant(new Point_R(xcord, ycord, radius, color));
 
                                 System.out.println("The circle was correctly added to the canvas.");
                                 break;
@@ -198,25 +198,31 @@ public class Main  {
                                 rectangle_R newRec = new rectangle_R(new Point_R(firstPoint_X, firstPoint_Y, 99.99F, "color"));
                                 newRec.addDescendant( new Point_R(lastPoint_X , lastPoint_Y, 99.99F, "color"));
 
-                                rtree.superiorRectangle.searchArea(rtree.superiorRectangle, newRec);
+                                rtree.superiorRectangle.searchByArea(newRec, rtree);
+                                System.out.println("A total of " + rtree.searchNumber +
+                                        " Points inside the Area (" + firstPoint_X + ", " + firstPoint_Y + ")->(" + lastPoint_X + ", " + lastPoint_Y + ")");
+                                System.out.println("Possible points: " + rtree.searchNumberMAX);
 
                                 //print circles in the area
 
                                 break;
                             case 'E':
                                 trash = scanner.nextLine();
-                                System.out.println("Enter the X coordinate of the search circle's center: ");
+                                System.out.print("Enter the X coordinate of the search circle's center: ");
                                 float search_xcord = scanner.nextFloat();
-                                System.out.println("Enter the Y coordinate of the search circle's center: ");
+                                System.out.print("Enter the Y coordinate of the search circle's center: ");
                                 float search_ycord = scanner.nextFloat();
-                                System.out.println("Enter the search circle's radius: ");
+                                System.out.print("Enter the search circle's radius: ");
                                 float search_radius = scanner.nextFloat();
                                 trash = scanner.nextLine();
-                                System.out.println("Enter the search circle's color: ");
+                                System.out.print("Enter the search circle's color: ");
                                 String search_color = scanner.nextLine();
+                                System.out.print("Enter the criteria: (Float between 0.0 -> 0.5) : ");
+                                float criteria = scanner.nextFloat();
                                 System.out.println("\nThe following circles are nearby and look similar:\n");
 
-                                //print circles that look familiar
+
+                                rtree.superiorRectangle.searchSimilar(new Point_R(search_xcord, search_ycord, search_radius, search_color), criteria, rtree);
 
                                 break;
                         }

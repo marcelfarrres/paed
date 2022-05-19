@@ -47,4 +47,9 @@ public class Point_R extends figure {
     protected ArrayList<figure> getDescendants() {
         return null;
     }
+
+    @Override
+    protected void searchByArea(rectangle_R area, RTree rtree) {
+
+    }
 }

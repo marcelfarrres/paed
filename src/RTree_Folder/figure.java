@@ -12,4 +12,6 @@ public abstract class figure {
 
     protected abstract void printFigure();
     protected abstract ArrayList<figure> getDescendants();
+
+    protected abstract void searchByArea(rectangle_R area, RTree rtree);
 }
