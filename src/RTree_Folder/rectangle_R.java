@@ -191,6 +191,7 @@ public class rectangle_R extends figure{
     public void searchByArea( rectangle_R area, RTree rtree){
 
 
+
         if(isleafV2(this)){
             for(figure fig : this.getDescendants()) {
                 rtree.searchNumberMAX++;
@@ -208,8 +209,10 @@ public class rectangle_R extends figure{
         }
     }
 
+    //no need
     private ArrayList<figure> findPossibleRectangles(rectangle_R area) {
         ArrayList<figure> possible_descendants = new ArrayList<>();
+
 
         for(figure des : this.getDescendants()){
             if(overlap(des, area)){
@@ -248,6 +251,10 @@ public class rectangle_R extends figure{
 
     //------------------------------------------------------------------------------------ERASE A POINT
 
+
+    //do a search
+    //remove the point
+    //on the way up check check if its empty
 
     @Override
     protected Point_R getMinPoint() {

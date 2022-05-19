@@ -26,7 +26,7 @@ public class Main  {
     public static final String FILE_NAME_GRAPH = "FileM";
     public static final String FILE_NAME_TREE = "treeL";
     private static final String FILE_NAME_TABLE = "tablesS";
-    private static final String FILE_NAME_RTREE = "rtreeS";
+    private static final String FILE_NAME_RTREE = "rtreeM";
 
     public static void main(String[] args) throws IOException {
 
