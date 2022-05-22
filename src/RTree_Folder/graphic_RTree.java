@@ -14,15 +14,15 @@ public class graphic_RTree extends JPanel {
 
         this.SIZE = SIZE;
         this.root = root;
-        X_mult = 20;
-        Y_mult = 20;
+        //X_mult =;
+        //Y_mult = 20;
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        //X_mult = ((float)getWidth()) / (root.max_point.x_coor - root.min_point.x_coor) * 0.95f;
-        //Y_mult = ((float)getHeight()) / (root.max_point.y_coor - root.min_point.y_coor) * 0.95f;
+        X_mult = ((float)getWidth()) / (root.max_point.x_coor - root.min_point.x_coor) * 0.95f;
+        Y_mult = ((float)getHeight()) / (root.max_point.y_coor - root.min_point.y_coor) * 0.95f;
         drawRTree(root, g);
     }
 

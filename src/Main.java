@@ -2,10 +2,7 @@ import Graph_Folder.DIY_printer_graph;
 import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
 import RTree_Folder.*;
-import Table_Folder.Business;
-import Table_Folder.DIY_printer_table;
-import Table_Folder.ReadFile_TB;
-import Table_Folder.Table;
+import Table_Folder.*;
 import Tree_Folder.DIY_printer_tree;
 import Tree_Folder.Node_T;
 import Tree_Folder.ReadFile_T;
@@ -25,8 +22,8 @@ public class Main  {
 
     public static final String FILE_NAME_GRAPH = "FileM";
     public static final String FILE_NAME_TREE = "treeL";
-    private static final String FILE_NAME_TABLE = "tablesS";
-    private static final String FILE_NAME_RTREE = "rtreeM";
+    private static final String FILE_NAME_TABLE = "tablesXXL";
+    private static final String FILE_NAME_RTREE = "rtreeS";
 
     public static void main(String[] args) throws IOException {
 
@@ -61,6 +58,7 @@ public class Main  {
         RTree rtree =readFile_r.getRTree();
 
         //----------------------------------------------initialize the table
+
         ReadFile_TB file_tb = new ReadFile_TB(FILE_NAME_TABLE);
         Table table = file_tb.getTable();
 
@@ -194,7 +192,7 @@ public class Main  {
                                 System.out.print("Enter the rectangle's last point Y: ");
                                 float lastPoint_Y = scanner.nextFloat();
 
-                                Visialization_RTree.drawZone(rtree, firstPoint_X, firstPoint_Y, lastPoint_X , lastPoint_Y);
+
                                 rectangle_R newRec = new rectangle_R(new Point_R(firstPoint_X, firstPoint_Y, 99.99F, "color"));
                                 newRec.addDescendant( new Point_R(lastPoint_X , lastPoint_Y, 99.99F, "color"));
 
@@ -242,8 +240,9 @@ public class Main  {
                                 String day = scanner.nextLine();
                                 System.out.print("Enter the price they are willing to pay, in Euros: ");
                                 int price = scanner.nextInt();
-
+                                long startTime = System.nanoTime();
                                 table.addBusiness(name, day, price);
+                                System.out.println("\nProgram time: "+((System.nanoTime()- startTime)/1000000000 )+"s "+(((System.nanoTime()- startTime)/1000000 )%1000)+"ms "+(((System.nanoTime()- startTime)/1000 )%1000)+"us");
 
                                 System.out.println("The business has been correctly added to the advertising management system.");
                                 break;
@@ -261,6 +260,7 @@ public class Main  {
                                 System.out.print("Enter the name of the business to query: ");
                                 String queryname = scanner.nextLine();
 
+
                                 Business selected = table.searchBusiness(queryname);
                                 System.out.println(selected.name + ", " +selected.date + ", " + selected.price );
 
@@ -268,7 +268,7 @@ public class Main  {
                             case 'D':
                                 System.out.println("Generating histogram...");
 
-                                //generate histogram
+                                Visialization_Table.draw(table.countDays());
 
                                 break;
                         }

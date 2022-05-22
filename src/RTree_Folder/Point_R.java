@@ -52,4 +52,9 @@ public class Point_R extends figure {
     protected void searchByArea(rectangle_R area, RTree rtree) {
 
     }
+
+    @Override
+    protected void erasePoint(float xcoor, float ycoor) {
+        System.out.println("ERROR ERASE POINT WRONG CALLED");
+    }
 }

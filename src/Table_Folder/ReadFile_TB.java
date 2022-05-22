@@ -8,11 +8,15 @@ import java.io.IOException;
 
 public class ReadFile_TB {
 
+    private int counter;
+
     private Table table;
+
 
     //constructor + read the file
     public ReadFile_TB(String Filename) throws IOException {
 
+        counter = 0;
         //read values from the text file
         BufferedReader in = new BufferedReader( new java.io.FileReader("C:\\Users\\marce\\Desktop\\PAED_2ndSem\\TextFiles\\tables\\"+ Filename +".txt"));
 
@@ -40,7 +44,9 @@ public class ReadFile_TB {
 
             //insert
             table.addBusiness(uis[0], uis[1], Integer.parseInt(uis[2]));
+            counter++;
         }
+        System.out.println("COUNTER TABLES: " + counter);
         in.close();
     }
 

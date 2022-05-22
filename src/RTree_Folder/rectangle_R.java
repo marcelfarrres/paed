@@ -251,10 +251,35 @@ public class rectangle_R extends figure{
 
     //------------------------------------------------------------------------------------ERASE A POINT
 
-
     //do a search
-    //remove the point
-    //on the way up check check if its empty
+    figure point_to_erase = null;
+    public void erasePoint(float xcoor, float ycoor){
+        int index = 0;
+        if(this.isleaf()){
+            for(figure fig : this.getDescendants()) {
+                if(fig.getMaxPoint().x_coor == xcoor && fig.getMaxPoint().y_coor == ycoor) {
+                    fig.printFigure();
+
+                    this.descendants.remove(index);
+                    index++;
+
+                }
+            }
+        }else{
+
+            for(figure single_figure : this.descendants) {
+                if(overlap(single_figure, new Point_R(xcoor,ycoor,0.0f, "color")))
+                single_figure.erasePoint( xcoor, ycoor);
+            }
+        }
+
+
+        //on the way up check check if its empty
+
+
+    }
+
+
 
     @Override
     protected Point_R getMinPoint() {

@@ -14,4 +14,6 @@ public abstract class figure {
     protected abstract ArrayList<figure> getDescendants();
 
     protected abstract void searchByArea(rectangle_R area, RTree rtree);
+
+    protected abstract void erasePoint(float xcoor, float ycoor);
 }

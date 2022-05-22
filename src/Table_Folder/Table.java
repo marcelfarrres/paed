@@ -1,6 +1,7 @@
 package Table_Folder;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Table {
 
@@ -18,7 +19,9 @@ public class Table {
 
     public void addBusiness(String name, String day, int price){
 
+
         addNode(new Business(name, day, price), getKey(name));
+
     }
 
     public void deleteBusiness(String Name) {
@@ -63,6 +66,7 @@ public class Table {
         if(key < total_business){
             //System.out.println(business.name + " with the key: " + key);
             this.nodes_list[key ].add(new Node_TB(business, key));
+
         }else{
             //System.out.print(key + "/2 = " + key/2 + "-> " );
             addNode(business, key/2);
@@ -90,4 +94,33 @@ public class Table {
         return nodes_list[key].get(0).business;
     }
 
+    //---------------------------------------------------------------Count days
+    public int[] countDays(){
+        int[] counter = new int[7];
+        for(int i = 0; i  < this.total_business; i++){
+            for(Node_TB single_node: this.nodes_list[i]){
+                if(Objects.equals(single_node.business.date, "Monday")){
+                    counter[0]++;
+                }else if(Objects.equals(single_node.business.date, "Tuesday")){
+                    counter[1]++;
+                }else if(Objects.equals(single_node.business.date, "Wednesday")){
+                    counter[2]++;
+                }else if(Objects.equals(single_node.business.date, "Thursday")){
+                    counter[3]++;
+                }else if(Objects.equals(single_node.business.date, "Friday")){
+                    counter[4]++;
+                }else if(Objects.equals(single_node.business.date, "Saturday")){
+                    counter[5]++;
+                }else if(Objects.equals(single_node.business.date, "Sunday")){
+                    counter[6]++;
+                }else{
+                    System.out.println("Not able to read the day");
+                }
+            }
+        }
+        System.out.println("Monday: " + counter[0] + ", Tuesday: " + counter[1] + ", Wednesday: " + counter[2] +
+                ", Thursday: " + counter[3]+ ", Friday: " + counter[4] + ", Saturday: " + counter[5] + ", Sunday: " + counter[6]);
+        return counter;
+
+    }
 }
