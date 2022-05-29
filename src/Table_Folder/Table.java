@@ -17,10 +17,10 @@ public class Table {
         this.total_business = total_business;
     }
 
-    public void addBusiness(String name, String day, int price){
+    public void addBusiness(String name, String day, int price, inteT counterTime){
 
 
-        addNode(new Business(name, day, price), getKey(name));
+        addNode(new Business(name, day, price), getKey(name), counterTime);
 
     }
 
@@ -61,7 +61,9 @@ public class Table {
      that is why we have 2 functions: addBusiness and addNode, so we recursively call addNode
      reducing the Key.
      */
-    private void addNode(Business business, int key){
+    private void addNode(Business business, int key, inteT counterTime){
+        //time counter
+        counterTime.x++;
 
         if(key < total_business){
             //System.out.println(business.name + " with the key: " + key);
@@ -69,7 +71,7 @@ public class Table {
 
         }else{
             //System.out.print(key + "/2 = " + key/2 + "-> " );
-            addNode(business, key/2);
+            addNode(business, key/2, counterTime);
         }
     }
 

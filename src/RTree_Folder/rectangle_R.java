@@ -14,8 +14,6 @@ public class rectangle_R extends figure{
     public ArrayList<figure> descendants;
 
 
-
-
     public rectangle_R(Point_R same_point){
         min_point = new Point_R(same_point);
         max_point = new Point_R(same_point);
@@ -50,13 +48,17 @@ public class rectangle_R extends figure{
     }
 
 
-    public void insertPoint_R(Point_R newPoint_r) {
+    public void insertPoint_R(Point_R newPoint_r, inteR countertime) {
+
+        //count time
+        countertime.x++;
+
         if(this.isleaf()){
             addDescendant(newPoint_r);
 
         }else{
             rectangle_R best = findBestDescendant(newPoint_r);
-            best.insertPoint_R(newPoint_r);
+            best.insertPoint_R(newPoint_r, countertime);
 
         }
 

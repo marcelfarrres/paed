@@ -20,7 +20,7 @@ public class ReadFile_G {
     private Node_G mostfollowing;
     public int numusers;
 
-    public long[] nanoseconds;
+    public int[] counters;
 
     //constructor + read the file
     public ReadFile_G(String Filename) throws IOException {
@@ -44,7 +44,7 @@ public class ReadFile_G {
 
         this.numusers = numUsers;
 
-        this.nanoseconds = new long[numUsers];
+        this.counters = new int[numUsers];
 
         //we define an array of strings to store the all the user info provided
         //uis = User Info Separated
@@ -54,8 +54,8 @@ public class ReadFile_G {
         String[] interests;
 
         //COUNTER TIME
-        long start = 0;
-        long end = 0;
+        int start = 0;
+
 
         for (int i = 0; i < numUsers; i++) {
 
@@ -74,15 +74,15 @@ public class ReadFile_G {
                 interests[interests.length - 1] = removeLastCharacter(interests[interests.length - 1]);
             }
 
-            start = System.nanoTime();
+
             //we introduce the info created into a new node inside the list of nodes
 
             graph.putNode(Integer.parseInt(uis[0]), uis[1], uis[2], interests);
 
+            counters[i]++;
 
-            end = System.nanoTime();
 
-            nanoseconds[i] = end - start;
+
 
         }
 
@@ -144,25 +144,17 @@ public class ReadFile_G {
     public int[] getcoords(){
         int counter = 0;
         int counterV2 = 0;
-        int[] returnity = new int[numusers * 2];
-        for(long one: this.nanoseconds ){
+        int[] returnity = new int[numusers];
+        for(int one: this.counters ){
 
-            returnity[counterV2] = counter;
-            counter++;
-            counterV2++;
+
+
             returnity[counterV2] = (int) (one);
             counterV2++;
         }
         return returnity;
     }
-    //print the time
-    public void printtime(){
-        int counter = 0;
-        for(long one: this.nanoseconds ){
-            counter++;
-            System.out.println(counter + ") " + one /1000);
-        }
-    }
+
 
 
     //return the graph

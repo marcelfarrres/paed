@@ -2,6 +2,7 @@ package Table_Folder;
 
 import Graph_Folder.Graph;
 import Graph_Folder.Node_G;
+import RTree_Folder.inteR;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -12,6 +13,9 @@ public class ReadFile_TB {
 
     private Table table;
 
+    private int numBusi;
+
+    public inteT[] counters;
 
     //constructor + read the file
     public ReadFile_TB(String Filename) throws IOException {
@@ -28,6 +32,13 @@ public class ReadFile_TB {
         String index_loop = in.readLine();
         numBusiness = Integer.parseInt(index_loop);
 
+        this.numBusi = numBusiness;
+
+        //timecounter
+        this.counters= new inteT[numBusiness];
+        for(int yu = 0; yu < numBusiness; yu++){
+            this.counters[yu] = new inteT();
+        }
 
         //we define an array of strings to store the all the user info provided
         //uis = User Info Separated
@@ -43,13 +54,28 @@ public class ReadFile_TB {
             uis = str.split(";");
 
             //insert
-            table.addBusiness(uis[0], uis[1], Integer.parseInt(uis[2]));
+            table.addBusiness(uis[0], uis[1], Integer.parseInt(uis[2]), counters[i] );
             counter++;
         }
-        System.out.println("COUNTER TABLES: " + counter);
+
         in.close();
     }
 
+    public int[] getcoords(){
+        int counter = 0;
+        int counterV2 = 0;
+        int[] returnity = new int[numBusi];
+        for(inteT one: this.counters ){
+
+            System.out.println(one.x);
+            returnity[counterV2] = one.x;
+
+
+            counterV2++;
+
+        }
+        return returnity;
+    }
     public Table getTable() {
         return table;
     }

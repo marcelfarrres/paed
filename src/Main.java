@@ -3,12 +3,10 @@ import Graph_Folder.Graph;
 import Graph_Folder.ReadFile_G;
 import RTree_Folder.*;
 import Table_Folder.*;
-import Tree_Folder.DIY_printer_tree;
-import Tree_Folder.Node_T;
-import Tree_Folder.ReadFile_T;
-import Tree_Folder.Tree;
+import Tree_Folder.*;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 import java.io.*;
 import java.util.*;
 
@@ -21,10 +19,10 @@ import java.util.*;
 public class Main  {
 
 
-    public static final String FILE_NAME_GRAPH = "FileXS";
-    public static final String FILE_NAME_TREE = "treeS";
-    private static final String FILE_NAME_TABLE = "tablesS";
-    private static final String FILE_NAME_RTREE = "rtreeL";
+    public static final String FILE_NAME_GRAPH = "FileXL";
+    public static final String FILE_NAME_TREE = "treeXL";
+    private static final String FILE_NAME_TABLE = "tablesL";
+    private static final String FILE_NAME_RTREE = "rtreeXL";
 
     public static void main(String[] args) throws IOException {
 
@@ -47,12 +45,12 @@ public class Main  {
 
 
         //----------------------------------------------initialize the graph
-        ReadFile_G file_G = new ReadFile_G(FILE_NAME_GRAPH);
-        Graph graph = file_G.getGraph();
+        ReadFile_G file_g = new ReadFile_G(FILE_NAME_GRAPH);
+        Graph graph = file_g.getGraph();
 
         //----------------------------------------------initialize the tree
-        ReadFile_T file_T = new ReadFile_T(FILE_NAME_TREE);
-        Tree tree = file_T.getTree();
+        ReadFile_T file_t = new ReadFile_T(FILE_NAME_TREE);
+        Tree tree = file_t.getTree();
 
         //----------------------------------------------initialize the rtree
         ReadFile_R file_r = new ReadFile_R(FILE_NAME_RTREE);
@@ -68,12 +66,44 @@ public class Main  {
         Scanner scanner = new Scanner(System.in);
 
 
-        JFrame frame =new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(new G(file_r.getcoords()));
-        frame.setSize(400,400);
-        frame.setLocation(200,200);
-        frame.setVisible(true);
+        int screen = 350;
+
+        JFrame graph_G =new JFrame();
+        graph_G.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        graph_G.add(new G(file_g.getcoords()));
+        graph_G.setSize(screen*2,screen );
+        graph_G.setLocation(0,0);
+        graph_G.setTitle("GRAPH\tFILE: " + FILE_NAME_GRAPH);
+        graph_G.setVisible(true);
+
+
+        JFrame tree_G =new JFrame();
+        tree_G.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        tree_G.add(new G(file_t.getcoords()));
+        tree_G.setSize(screen*2,screen);
+        tree_G.setLocation(screen*2,0);
+        tree_G.setTitle("TREE\tFILE: " + FILE_NAME_TREE);
+        tree_G.setVisible(true);
+
+        JFrame rtree_G =new JFrame();
+        rtree_G.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        rtree_G.add(new G(file_r.getcoords()));
+        rtree_G.setSize(screen*2,screen );
+        rtree_G.setLocation(0,screen +100);
+        rtree_G.setTitle("R-TREE\tFILE: " + FILE_NAME_RTREE);
+        rtree_G.setVisible(true);
+
+        JFrame table_G =new JFrame();
+        table_G.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        table_G.add(new G(file_tb.getcoords()));
+        table_G.setSize(screen*2,screen);
+        table_G.setLocation(screen*2,screen +100);
+        rtree_G.setTitle("TABLE\tFILE: " + FILE_NAME_TABLE);
+        table_G.setVisible(true);
+
+
+
+
 
 
 
@@ -88,9 +118,9 @@ public class Main  {
                         switch (followers_menu_option) {
                             case 'A':
                                 System.out.println("\n\tThe user who follows the most accounts is:\n");
-                                DIY_printer_graph.printNode(file_G.getMostfollowing());
+                                DIY_printer_graph.printNode(file_g.getMostfollowing());
                                 System.out.println("");
-                                graph.BFS_notConnected(file_G.getMostfollowing());
+                                graph.BFS_notConnected(file_g.getMostfollowing());
                                 break;
                             case 'B':
                                 System.out.print("\nEnter your identifier: ");
@@ -98,7 +128,7 @@ public class Main  {
 
                                 break;
                             case 'C':
-                                graph.contDrama(file_G.getMostfollowing());
+                                graph.contDrama(file_g.getMostfollowing());
                                 System.out.println();
                                 break;
                             case 'D':
@@ -125,7 +155,8 @@ public class Main  {
                                 newNode_T[3] = scanner.next();
                                 newNode_T[4] = scanner.next();
                                 //add the node
-                                tree.addNode(tree.superiorNode, new Node_T(Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) ));
+                                inte counterrrr = new inte();
+                                tree.addNode(tree.superiorNode, new Node_T(Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) ),counterrrr);
                                 System.out.println("\nSuccessfully added!\n");
 
 
@@ -250,7 +281,8 @@ public class Main  {
                                 System.out.print("Enter the price they are willing to pay, in Euros: ");
                                 int price = scanner.nextInt();
                                 long startTime = System.nanoTime();
-                                table.addBusiness(name, day, price);
+                                inteT ahhh = new inteT();
+                                table.addBusiness(name, day, price, ahhh);
                                 System.out.println("\nProgram time: "+((System.nanoTime()- startTime)/1000000000 )+"s "+(((System.nanoTime()- startTime)/1000000 )%1000)+"ms "+(((System.nanoTime()- startTime)/1000 )%1000)+"us");
 
                                 System.out.println("The business has been correctly added to the advertising management system.");

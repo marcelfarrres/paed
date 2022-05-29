@@ -13,6 +13,7 @@ public class Tree {
     public Node_T superiorNode;
     public int totalNodes;
     public int counterfeed;
+
     //---------------------------------------------------------------------CONSTRUCTOR
     public Tree(Node_T superiorNode) {
         this.superiorNode = superiorNode;
@@ -20,23 +21,27 @@ public class Tree {
         this.totalNodes = 0;
 
         this.counterfeed = 0;
+
     }
 
+
     //---------------------------------------------------------------------ADDNODE
-    public void addNode(Node_T sourceNode, Node_T NodeToIntroduce){
+    public void addNode(Node_T sourceNode, Node_T NodeToIntroduce, inte counter){
+        //timecounter
+        counter.x++;
         //we first choose the direction (left, right) depending of the ID of the Node
         if(NodeToIntroduce.timestamp < sourceNode.timestamp){
             //then, depending on if it has a value we introduce the new node or not
             if(sourceNode.left == null){
                 sourceNode.left = NodeToIntroduce;
             }else {
-                addNode(sourceNode.left, NodeToIntroduce);
+                addNode(sourceNode.left, NodeToIntroduce, counter);
             }
         }else{
             if(sourceNode.right == null) {
                 sourceNode.right = NodeToIntroduce;
             }else{
-                addNode(sourceNode.right, NodeToIntroduce);
+                addNode(sourceNode.right, NodeToIntroduce, counter);
             }
         }
     }

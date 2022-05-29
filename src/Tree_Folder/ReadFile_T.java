@@ -22,10 +22,12 @@ public class ReadFile_T {
     private Node_T mostfollowing;
     public int numusers;
 
-    public long[] nanoseconds;
+    public inte[] counters;
 
     //constructor + read the file
     public ReadFile_T(String Filename) throws IOException {
+
+
         this.filename = Filename;
 
         //read values from the text file
@@ -53,16 +55,17 @@ public class ReadFile_T {
         uis = str.split(";");
 
         this.numusers = numUsers;
-        this.nanoseconds = new long[numUsers];
-        //COUNTER TIME
-        long start = 0;
-        long end = 0;
+        this.counters= new inte[numUsers];
+        for(int yu = 0; yu < numUsers; yu++){
+            this.counters[yu] = new inte();
+        }
+
 
         tree = new Tree(new Node_T(Integer.parseInt(uis[0]), uis[1], uis[2], uis[3], Integer.parseInt(uis[4])));
         tree.totalNodes = numUsers;
         for (int i = 0; i < numUsers - 1; i++) {
 
-            start = System.nanoTime();
+
             //we scan a user and all his info separated by ";"
             //we add a "space" of each line to avoid errors when reading the file
             str = in.readLine();
@@ -71,11 +74,9 @@ public class ReadFile_T {
 
             //we introduce the info created into a new node inside the list of nodes
             Node_T newNode = new Node_T(Integer.parseInt(uis[0]), uis[1], uis[2], uis[3], Integer.parseInt(uis[4]));
-            tree.addNode(tree.superiorNode, newNode);
+            tree.addNode(tree.superiorNode, newNode, counters[i] );
 
-            end = System.nanoTime();
 
-            nanoseconds[i] = end - start;
             //System.out.println(end - start);
         }
         in.close();
@@ -83,14 +84,15 @@ public class ReadFile_T {
     public int[] getcoords(){
         int counter = 0;
         int counterV2 = 0;
-        int[] returnity = new int[tree.totalNodes * 2];
-        for(long one: this.nanoseconds ){
+        int[] returnity = new int[tree.totalNodes];
+        for(inte one: this.counters ){
 
-            returnity[counterV2] = counter;
-            counter++;
+            System.out.println(one.x);
+            returnity[counterV2] = one.x;
+
+
             counterV2++;
-            returnity[counterV2] = (int) (one);
-            counterV2++;
+
         }
         return returnity;
     }

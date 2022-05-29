@@ -1,6 +1,7 @@
 package RTree_Folder;
 
 import Table_Folder.Table;
+import Tree_Folder.inte;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -8,9 +9,9 @@ import java.io.IOException;
 public class ReadFile_R {
     private RTree rTree;
 
-    public long[] nanoseconds;
-
     private int numusers;
+
+    public inteR[] counters;
 
     //constructor + read the file
     public ReadFile_R(String Filename) throws IOException {
@@ -26,12 +27,12 @@ public class ReadFile_R {
         String index_loop = in.readLine();
         numColors = Integer.parseInt(index_loop);
         this.numusers = numColors;
-        //plot
-        this.nanoseconds = new long[numColors];
-        //COUNTER TIME
-        long start = 0;
-        long end = 0;
 
+        //timecounter
+        this.counters= new inteR[numusers];
+        for(int yu = 0; yu < numusers; yu++){
+            this.counters[yu] = new inteR();
+        }
 
         //we define an array of strings to store the all the user info provided
         //uis = User Info Separated
@@ -52,14 +53,12 @@ public class ReadFile_R {
             //uis = User Info Separated
             uis = str.split(";");
 
-            start = System.nanoTime();
+
             //insert
-            rTree.superiorRectangle.insertPoint_R(new Point_R(Float.parseFloat(uis[0]), Float.parseFloat(uis[1]), Float.parseFloat(uis[2]), uis[3]));
+            rTree.superiorRectangle.insertPoint_R(new Point_R(Float.parseFloat(uis[0]), Float.parseFloat(uis[1]), Float.parseFloat(uis[2]), uis[3]),  counters[i] );
 
-            end = System.nanoTime();
 
-            nanoseconds[i] = end - start;
-            //System.out.println(end - start);
+
         }
         in.close();
     }
@@ -68,14 +67,15 @@ public class ReadFile_R {
     public int[] getcoords(){
         int counter = 0;
         int counterV2 = 0;
-        int[] returnity = new int[numusers * 2];
-        for(long one: this.nanoseconds ){
+        int[] returnity = new int[numusers];
+        for(inteR one: this.counters ){
 
-            returnity[counterV2] = counter;
-            counter++;
+            System.out.println(one.x);
+            returnity[counterV2] = one.x;
+
+
             counterV2++;
-            returnity[counterV2] = (int) (one);
-            counterV2++;
+
         }
         return returnity;
     }
