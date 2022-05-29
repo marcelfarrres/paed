@@ -20,7 +20,9 @@ public class ReadFile_T {
     private String filename;
     private Tree tree;
     private Node_T mostfollowing;
+    public int numusers;
 
+    public long[] nanoseconds;
 
     //constructor + read the file
     public ReadFile_T(String Filename) throws IOException {
@@ -50,10 +52,17 @@ public class ReadFile_T {
         str = in.readLine();
         uis = str.split(";");
 
+        this.numusers = numUsers;
+        this.nanoseconds = new long[numUsers];
+        //COUNTER TIME
+        long start = 0;
+        long end = 0;
+
         tree = new Tree(new Node_T(Integer.parseInt(uis[0]), uis[1], uis[2], uis[3], Integer.parseInt(uis[4])));
         tree.totalNodes = numUsers;
         for (int i = 0; i < numUsers - 1; i++) {
 
+            start = System.nanoTime();
             //we scan a user and all his info separated by ";"
             //we add a "space" of each line to avoid errors when reading the file
             str = in.readLine();
@@ -63,8 +72,27 @@ public class ReadFile_T {
             //we introduce the info created into a new node inside the list of nodes
             Node_T newNode = new Node_T(Integer.parseInt(uis[0]), uis[1], uis[2], uis[3], Integer.parseInt(uis[4]));
             tree.addNode(tree.superiorNode, newNode);
+
+            end = System.nanoTime();
+
+            nanoseconds[i] = end - start;
+            //System.out.println(end - start);
         }
         in.close();
+    }
+    public int[] getcoords(){
+        int counter = 0;
+        int counterV2 = 0;
+        int[] returnity = new int[tree.totalNodes * 2];
+        for(long one: this.nanoseconds ){
+
+            returnity[counterV2] = counter;
+            counter++;
+            counterV2++;
+            returnity[counterV2] = (int) (one);
+            counterV2++;
+        }
+        return returnity;
     }
 
     public Tree getTree() {

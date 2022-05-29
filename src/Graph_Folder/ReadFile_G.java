@@ -18,6 +18,9 @@ public class ReadFile_G {
     private String filename;
     private Graph graph;
     private Node_G mostfollowing;
+    public int numusers;
+
+    public long[] nanoseconds;
 
     //constructor + read the file
     public ReadFile_G(String Filename) throws IOException {
@@ -39,6 +42,9 @@ public class ReadFile_G {
 
         graph = new Graph(numUsers);
 
+        this.numusers = numUsers;
+
+        this.nanoseconds = new long[numUsers];
 
         //we define an array of strings to store the all the user info provided
         //uis = User Info Separated
@@ -47,7 +53,13 @@ public class ReadFile_G {
         //we define an array of string to store the interests of a single user
         String[] interests;
 
+        //COUNTER TIME
+        long start = 0;
+        long end = 0;
+
         for (int i = 0; i < numUsers; i++) {
+
+
 
             //we scan a user and all his info separated by ";"
             //we add a "space" of each line to avoid errors when reading the file
@@ -62,12 +74,15 @@ public class ReadFile_G {
                 interests[interests.length - 1] = removeLastCharacter(interests[interests.length - 1]);
             }
 
+            start = System.nanoTime();
             //we introduce the info created into a new node inside the list of nodes
 
             graph.putNode(Integer.parseInt(uis[0]), uis[1], uis[2], interests);
 
 
+            end = System.nanoTime();
 
+            nanoseconds[i] = end - start;
 
         }
 
@@ -125,6 +140,30 @@ public class ReadFile_G {
 
 
     }
+
+    public int[] getcoords(){
+        int counter = 0;
+        int counterV2 = 0;
+        int[] returnity = new int[numusers * 2];
+        for(long one: this.nanoseconds ){
+
+            returnity[counterV2] = counter;
+            counter++;
+            counterV2++;
+            returnity[counterV2] = (int) (one);
+            counterV2++;
+        }
+        return returnity;
+    }
+    //print the time
+    public void printtime(){
+        int counter = 0;
+        for(long one: this.nanoseconds ){
+            counter++;
+            System.out.println(counter + ") " + one /1000);
+        }
+    }
+
 
     //return the graph
     public Graph getGraph() {

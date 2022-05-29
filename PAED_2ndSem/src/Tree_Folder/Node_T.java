@@ -1,0 +1,33 @@
+package Tree_Folder;
+
+import Graph_Folder.Edge_G;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Node_T {
+
+    public int id;
+    public String name;
+    public String language;
+    public String cost;
+    public int timestamp;
+    public Node_T left;
+    public Node_T right;
+
+    public boolean visited;
+
+
+    public Node_T(int id, String name, String language, String cost, int timestamp) {
+        this.id = id;
+        this.name = name;
+        this.language = language;
+        this.cost = cost;
+        this.timestamp = timestamp;
+
+        this.left = null;
+        this.right = null;
+
+        this.visited = false;
+    }
+}

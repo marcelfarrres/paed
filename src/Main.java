@@ -8,6 +8,7 @@ import Tree_Folder.Node_T;
 import Tree_Folder.ReadFile_T;
 import Tree_Folder.Tree;
 
+import javax.swing.*;
 import java.io.*;
 import java.util.*;
 
@@ -20,10 +21,10 @@ import java.util.*;
 public class Main  {
 
 
-    public static final String FILE_NAME_GRAPH = "FileM";
-    public static final String FILE_NAME_TREE = "treeL";
-    private static final String FILE_NAME_TABLE = "tablesXXL";
-    private static final String FILE_NAME_RTREE = "rtreeS";
+    public static final String FILE_NAME_GRAPH = "FileXS";
+    public static final String FILE_NAME_TREE = "treeS";
+    private static final String FILE_NAME_TABLE = "tablesS";
+    private static final String FILE_NAME_RTREE = "rtreeL";
 
     public static void main(String[] args) throws IOException {
 
@@ -54,8 +55,8 @@ public class Main  {
         Tree tree = file_T.getTree();
 
         //----------------------------------------------initialize the rtree
-        ReadFile_R readFile_r = new ReadFile_R(FILE_NAME_RTREE);
-        RTree rtree =readFile_r.getRTree();
+        ReadFile_R file_r = new ReadFile_R(FILE_NAME_RTREE);
+        RTree rtree =file_r.getRTree();
 
         //----------------------------------------------initialize the table
 
@@ -65,6 +66,14 @@ public class Main  {
         //-------------------------------------------SCANNER FOR MAIN MENU
         System.out.println();
         Scanner scanner = new Scanner(System.in);
+
+
+        JFrame frame =new JFrame();
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.add(new G(file_r.getcoords()));
+        frame.setSize(400,400);
+        frame.setLocation(200,200);
+        frame.setVisible(true);
 
 
 

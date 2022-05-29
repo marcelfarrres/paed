@@ -8,6 +8,10 @@ import java.io.IOException;
 public class ReadFile_R {
     private RTree rTree;
 
+    public long[] nanoseconds;
+
+    private int numusers;
+
     //constructor + read the file
     public ReadFile_R(String Filename) throws IOException {
 
@@ -21,6 +25,12 @@ public class ReadFile_R {
         //read the number of users and pass to "int"
         String index_loop = in.readLine();
         numColors = Integer.parseInt(index_loop);
+        this.numusers = numColors;
+        //plot
+        this.nanoseconds = new long[numColors];
+        //COUNTER TIME
+        long start = 0;
+        long end = 0;
 
 
         //we define an array of strings to store the all the user info provided
@@ -42,12 +52,33 @@ public class ReadFile_R {
             //uis = User Info Separated
             uis = str.split(";");
 
+            start = System.nanoTime();
             //insert
             rTree.superiorRectangle.insertPoint_R(new Point_R(Float.parseFloat(uis[0]), Float.parseFloat(uis[1]), Float.parseFloat(uis[2]), uis[3]));
+
+            end = System.nanoTime();
+
+            nanoseconds[i] = end - start;
+            System.out.println(end - start);
         }
         in.close();
     }
 
+
+    public int[] getcoords(){
+        int counter = 0;
+        int counterV2 = 0;
+        int[] returnity = new int[numusers * 2];
+        for(long one: this.nanoseconds ){
+
+            returnity[counterV2] = counter;
+            counter++;
+            counterV2++;
+            returnity[counterV2] = (int) (one);
+            counterV2++;
+        }
+        return returnity;
+    }
     public RTree getRTree() {
         return rTree;
     }

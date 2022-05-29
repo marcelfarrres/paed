@@ -1,0 +1,9 @@
+8
+1;QuantumSearch;ChucK;O(n!·log(n));2
+2;MergeShuffle;ActionScript;O(1);5
+3;HashCopy;Ace DASL (Distributed Application Specification Language);O(n⁸);7
+4;Recursive HeuristicLoop;Limnor;O(n⁶·log(n));1
+5;SmartShuffle;ActionScript;O(n⁶);4
+6;PseudoCopy;rc;O(n⁹);8
+7;Recursive HeuristicRank;WATFIV, WATFOR (WATerloo FORtran IV);O(n⁵·log(n));3
+8;RandomCopy;Boo;O(n⁷·log(n));5
