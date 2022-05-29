@@ -59,7 +59,7 @@ public class ReadFile_R {
             end = System.nanoTime();
 
             nanoseconds[i] = end - start;
-            System.out.println(end - start);
+            //System.out.println(end - start);
         }
         in.close();
     }
