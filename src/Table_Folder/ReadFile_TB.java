@@ -67,7 +67,7 @@ public class ReadFile_TB {
         int[] returnity = new int[numBusi];
         for(inteT one: this.counters ){
 
-            System.out.println(one.x);
+
             returnity[counterV2] = one.x;
 
 

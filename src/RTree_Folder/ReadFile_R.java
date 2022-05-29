@@ -70,7 +70,7 @@ public class ReadFile_R {
         int[] returnity = new int[numusers];
         for(inteR one: this.counters ){
 
-            System.out.println(one.x);
+
             returnity[counterV2] = one.x;
 
 

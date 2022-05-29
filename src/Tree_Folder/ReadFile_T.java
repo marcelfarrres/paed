@@ -87,7 +87,7 @@ public class ReadFile_T {
         int[] returnity = new int[tree.totalNodes];
         for(inte one: this.counters ){
 
-            System.out.println(one.x);
+
             returnity[counterV2] = one.x;
 
 

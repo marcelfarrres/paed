@@ -44,23 +44,40 @@ public class Main  {
         char business_menu_option = 'p';
 
 
+        long start_G = System.nanoTime();
         //----------------------------------------------initialize the graph
         ReadFile_G file_g = new ReadFile_G(FILE_NAME_GRAPH);
+        long end_G = System.nanoTime();
         Graph graph = file_g.getGraph();
 
+
+        long start_T = System.nanoTime();
         //----------------------------------------------initialize the tree
         ReadFile_T file_t = new ReadFile_T(FILE_NAME_TREE);
+        long end_T = System.nanoTime();
         Tree tree = file_t.getTree();
 
+        long start_R = System.nanoTime();
         //----------------------------------------------initialize the rtree
         ReadFile_R file_r = new ReadFile_R(FILE_NAME_RTREE);
+        long end_R = System.nanoTime();
         RTree rtree =file_r.getRTree();
 
+        long start_TB = System.nanoTime();
         //----------------------------------------------initialize the table
-
         ReadFile_TB file_tb = new ReadFile_TB(FILE_NAME_TABLE);
+        long end_TB = System.nanoTime();
         Table table = file_tb.getTable();
 
+        int time_G =  (int) (end_G - start_G);
+        int time_T =  (int) (end_T - start_T);
+        int time_R =  (int) (end_R - start_R);
+        int time_TB =  (int) (end_TB - start_TB);
+
+        System.out.println("GRAPH CREATION TIME: " + time_G/1000000 + "," + time_G%1000000 + " ms" + "\tFor the file: " + FILE_NAME_GRAPH);
+        System.out.println("TREE CREATION TIME: " + time_T/1000000 + "," + time_T%1000000 + " ms" + "\tFor the file: " + FILE_NAME_TREE);
+        System.out.println("RTREE CREATION TIME: " + time_R/1000000 + "," + time_R%1000000 + " ms" + "\tFor the file: " + FILE_NAME_RTREE);
+        System.out.println("TABLE CREATION TIME: " + time_TB/1000000 + "," + time_TB%1000000 + " ms" + "\tFor the file: " + FILE_NAME_TABLE);
         //-------------------------------------------SCANNER FOR MAIN MENU
         System.out.println();
         Scanner scanner = new Scanner(System.in);
