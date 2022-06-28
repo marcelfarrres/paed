@@ -53,22 +53,28 @@ public class Tree  {
     }
 
     //---------------------------------------------------------------------ERASE NODE
-    public Node_T eraseNode_T(Node_T node , int id){
+    public Node_T eraseNode_T(Node_T node , int id, Node_T parent, int left_or_right){  //1 = left, 2 = right
 
         if(node.id != id){
-            if(node.left != null) eraseNode_T(node.left, id);
-            if(node.right != null) eraseNode_T(node.right,  id);
+            if(node.left != null) eraseNode_T(node.left, id, node, 1);
+            if(node.right != null) eraseNode_T(node.right,  id, node, 2);
         }else {
             //if the id is equal we have to remove it
             if(node.left == null && node.right == null){
 
+                if(left_or_right == 1){
+                    parent.left = null;
+                }else if(left_or_right == 2){
+                    parent.right = null;
+                }
+
                 node = null;
             }else if(node.right != null){
                 changeNodes(successor(node), node);
-                node.right = eraseNode_T(node.right, node.id);
+                node.right = eraseNode_T(node.right, node.id, node, 2);
             }else{
                 changeNodes(predecessor(node), node);
-                node.left = eraseNode_T(node.left, node.id);
+                node.left = eraseNode_T(node.left, node.id, node, 1);
             }
         }
         return node;
@@ -114,14 +120,22 @@ public class Tree  {
 
     //---------------------------------------------------------------------SEARCH FOR A NODE
     public void searchForNode(Node_T node, int time){
-        if(node.timestamp > time){
-                searchForNode(node.left, time);
-
-        }else if(node.timestamp < time){
-                searchForNode(node.right, time);
+        if(node.left == null && node.right== null){
+            System.out.println("NO ALGORITHM FOUND\n");
         }else {
-            System.out.println("An algorithm was found... " + node.id + ") " + node.name);
+            if (node.timestamp > time) {
+                if(node.left != null) {
+                    searchForNode(node.left, time);
+                }
 
+            } else if (node.timestamp < time) {
+                if(node.right != null) {
+                    searchForNode(node.right, time);
+                }
+            } else {
+                System.out.println("An algorithm was found... " + node.id + ") " + node.name +"\n");
+
+            }
         }
     }
 

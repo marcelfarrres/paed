@@ -148,17 +148,26 @@ public class AVLTree {
     public void searchForNode(int time){
         searchForNode(this.superiorNode, time);
     }
-    private void searchForNode(Node_T node, int time){
-        if(node.timestamp > time){
-            searchForNode(node.left, time);
-
-        }else if(node.timestamp < time){
-            searchForNode(node.right, time);
+    public void searchForNode(Node_T node, int time){
+        if(node.left == null && node.right== null){
+            System.out.println("NO ALGORITHM FOUND\n");
         }else {
-            System.out.println("An algorithm was found... " + node.id + ") " + node.name);
+            if (node.timestamp > time) {
+                if(node.left != null) {
+                    searchForNode(node.left, time);
+                }
 
+            } else if (node.timestamp < time) {
+                if(node.right != null) {
+                    searchForNode(node.right, time);
+                }
+            } else {
+                System.out.println("An algorithm was found... " + node.id + ") " + node.name +"\n");
+
+            }
         }
     }
+
 
     //----------------------------------------------------------------------SEARCH A RANGE
 
@@ -181,6 +190,60 @@ public class AVLTree {
 
             if(node.right != null) searchARange(node.right, node.timestamp, max);
         }
+    }
+
+    //---------------------------------------------------------------------ERASE NODE
+    public Node_T eraseNode_T(Node_T node , int id, Node_T parent, int left_or_right){  //1 = left, 2 = right
+
+        if(node.id != id){
+            if(node.left != null) eraseNode_T(node.left, id, node, 1);
+            if(node.right != null) eraseNode_T(node.right,  id, node, 2);
+        }else {
+            //if the id is equal we have to remove it
+            if(node.left == null && node.right == null){
+
+                if(left_or_right == 1){
+                    parent.left = null;
+                }else if(left_or_right == 2){
+                    parent.right = null;
+                }
+
+                node = null;
+            }else if(node.right != null){
+                changeNodes(successor(node), node);
+                node.right = eraseNode_T(node.right, node.id, node, 2);
+            }else{
+                changeNodes(predecessor(node), node);
+                node.left = eraseNode_T(node.left, node.id, node, 1);
+            }
+        }
+        return node;
+    }
+
+    private Node_T successor(Node_T Succesor){
+        Succesor = Succesor.right;
+        while(Succesor.left != null){
+            Succesor = Succesor.left;
+        }
+        return Succesor;
+    }
+
+    private Node_T predecessor(Node_T Predecessor){
+        Predecessor = Predecessor.left;
+
+        while(Predecessor.right != null){
+            Predecessor = Predecessor.right;
+        }
+        return Predecessor;
+    }
+
+    private void changeNodes(Node_T final_node, Node_T erased_node){
+
+        erased_node.id = final_node.id;
+        erased_node.name = final_node.name;
+        erased_node.timestamp = final_node.timestamp;
+        erased_node.cost = final_node.cost;
+        erased_node.language = final_node.language;
     }
 
 

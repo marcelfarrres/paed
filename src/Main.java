@@ -178,7 +178,9 @@ public class Main  {
                                 newNode_T[4] = scanner.next();
                                 //add the node
                                 inte counterrrr = new inte();
+                                //TreePrinter.print(tree.superiorNode);
                                 tree.addNode(tree.superiorNode, new Node_T(Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) ),counterrrr);
+                                //TreePrinter.print(tree.superiorNode);
                                 System.out.println("\nSuccessfully added!\n");
 
 
@@ -187,7 +189,9 @@ public class Main  {
 
                                 System.out.print("\nEnter the algorithm's identifier: ");
                                 eraseID = scanner.nextInt();
-                                tree.eraseNode_T(tree.superiorNode, eraseID);
+                                //TreePrinter.print(tree.superiorNode);
+                                tree.eraseNode_T(tree.superiorNode, eraseID, tree.superiorNode,  0);
+                                //TreePrinter.print(tree.superiorNode);
                                 System.out.println("\nSuccessfully erased!\n");
 
                                 break;
@@ -218,18 +222,20 @@ public class Main  {
                                 newNode_T[3] = scanner.next();
                                 newNode_T[4] = scanner.next();
                                 //add the node
-
+                                //TreePrinter.print(avlTree.superiorNode);
                                 avlTree.insertNode( Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) );
+                                //TreePrinter.print(avlTree.superiorNode);
                                 System.out.println("\nSuccessfully added!\n");
-
 
                                 break;
                             case 'G':
 
                                 System.out.print("\nEnter the algorithm's identifier: ");
                                 eraseID = scanner.nextInt();
-                                //tree.eraseNode_T(tree.superiorNode, eraseID);
-                                //System.out.println("\nSuccessfully erased!\n");
+                                //TreePrinter.print(avlTree.superiorNode);
+                                avlTree.eraseNode_T(avlTree.superiorNode, eraseID, avlTree.superiorNode, 0);
+                                //TreePrinter.print(avlTree.superiorNode);
+                                System.out.println("\nSuccessfully erased!\n");
 
                                 break;
                             case 'H':
