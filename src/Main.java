@@ -20,7 +20,7 @@ public class Main  {
 
 
     public static final String FILE_NAME_GRAPH = "FileXL";
-    public static final String FILE_NAME_TREE = "treeXL";
+    public static final String FILE_NAME_TREE = "treeXXS";
     private static final String FILE_NAME_TABLE = "tablesL";
     private static final String FILE_NAME_RTREE = "rtreeXL";
 
@@ -36,6 +36,8 @@ public class Main  {
         String[] newNode_T = new String[5];
         int eraseID = 0;
         int timestamp_main = 0;
+        int timestamp_main_initial = 0;
+        int timestamp_main_final = 0;
 
         //circle option
         char circle_menu_option = 'p';
@@ -56,8 +58,12 @@ public class Main  {
         ReadFile_T file_t = new ReadFile_T(FILE_NAME_TREE);
         long end_T = System.nanoTime();
         Tree tree = file_t.getTree();
-
+        //TreePrinter.print(tree.superiorNode);
         long start_R = System.nanoTime();
+        //----------------------------------------------initialize the AVLtree
+        ReadFile_AVL_T file_avl_t = new ReadFile_AVL_T(FILE_NAME_TREE);
+        AVLTree avlTree = file_avl_t.getTree();
+        //TreePrinter.print(avlTree.superiorNode);
         //----------------------------------------------initialize the rtree
         ReadFile_R file_r = new ReadFile_R(FILE_NAME_RTREE);
         long end_R = System.nanoTime();
@@ -69,22 +75,26 @@ public class Main  {
         long end_TB = System.nanoTime();
         Table table = file_tb.getTable();
 
+
         int time_G =  (int) (end_G - start_G);
         int time_T =  (int) (end_T - start_T);
         int time_R =  (int) (end_R - start_R);
         int time_TB =  (int) (end_TB - start_TB);
 
-        System.out.println("GRAPH CREATION TIME: " + time_G/1000000 + "," + time_G%1000000 + " ms" + "\tFor the file: " + FILE_NAME_GRAPH);
-        System.out.println("TREE CREATION TIME: " + time_T/1000000 + "," + time_T%1000000 + " ms" + "\tFor the file: " + FILE_NAME_TREE);
-        System.out.println("RTREE CREATION TIME: " + time_R/1000000 + "," + time_R%1000000 + " ms" + "\tFor the file: " + FILE_NAME_RTREE);
-        System.out.println("TABLE CREATION TIME: " + time_TB/1000000 + "," + time_TB%1000000 + " ms" + "\tFor the file: " + FILE_NAME_TABLE);
+        //System.out.println("GRAPH CREATION TIME: " + time_G/1000000 + "," + time_G%1000000 + " ms" + "\tFor the file: " + FILE_NAME_GRAPH);
+        //System.out.println("TREE CREATION TIME: " + time_T/1000000 + "," + time_T%1000000 + " ms" + "\tFor the file: " + FILE_NAME_TREE);
+        //System.out.println("RTREE CREATION TIME: " + time_R/1000000 + "," + time_R%1000000 + " ms" + "\tFor the file: " + FILE_NAME_RTREE);
+        //System.out.println("TABLE CREATION TIME: " + time_TB/1000000 + "," + time_TB%1000000 + " ms" + "\tFor the file: " + FILE_NAME_TABLE);
         //-------------------------------------------SCANNER FOR MAIN MENU
         System.out.println();
         Scanner scanner = new Scanner(System.in);
 
 
+
+
         int screen = 350;
 
+        /*
         JFrame graph_G =new JFrame();
         graph_G.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         graph_G.add(new G(file_g.getcoords()));
@@ -117,12 +127,7 @@ public class Main  {
         table_G.setLocation(screen*2,screen +100);
         rtree_G.setTitle("TABLE\tFILE: " + FILE_NAME_TABLE);
         table_G.setVisible(true);
-
-
-
-
-
-
+         */
 
         do {
             DIY_printer_graph.printMainMenu();
@@ -195,6 +200,55 @@ public class Main  {
                                 tree.searchForNode(tree.superiorNode, timestamp_main);
                                 break;
                             case 'E':
+                                System.out.print("\nEnter the timestamp to search for: [initial] ");
+                                timestamp_main_initial = scanner.nextInt();
+                                System.out.print("\nEnter the timestamp to search for: [final] ");
+                                timestamp_main_final = scanner.nextInt();
+                                tree.searchARange(timestamp_main_initial, timestamp_main_final);
+
+                                break;
+
+                            case 'F':
+
+                                DIY_printer_tree.printAddNodeAtTheTree();
+
+                                newNode_T[0] = scanner.next();
+                                newNode_T[1] = scanner.next();
+                                newNode_T[2] = scanner.next();
+                                newNode_T[3] = scanner.next();
+                                newNode_T[4] = scanner.next();
+                                //add the node
+
+                                avlTree.insertNode( Integer.parseInt(newNode_T[0]), newNode_T[1], newNode_T[2], newNode_T[3], Integer.parseInt(newNode_T[4]) );
+                                System.out.println("\nSuccessfully added!\n");
+
+
+                                break;
+                            case 'G':
+
+                                System.out.print("\nEnter the algorithm's identifier: ");
+                                eraseID = scanner.nextInt();
+                                //tree.eraseNode_T(tree.superiorNode, eraseID);
+                                //System.out.println("\nSuccessfully erased!\n");
+
+                                break;
+                            case 'H':
+                                avlTree.printTreeNodes();
+                                break;
+                            case 'Y':
+                                System.out.print("\nEnter the timestamp to search for: ");
+                                timestamp_main = scanner.nextInt();
+                                avlTree.searchForNode(timestamp_main);
+                                break;
+                            case 'J':
+                                System.out.print("\nEnter the timestamp to search for: [initial] ");
+                                timestamp_main_initial = scanner.nextInt();
+                                System.out.print("\nEnter the timestamp to search for: [final] ");
+                                timestamp_main_final = scanner.nextInt();
+                                avlTree.searchARange(timestamp_main_initial, timestamp_main_final);
+
+                                break;
+                            case 'K':
                                 break;
 
                         }

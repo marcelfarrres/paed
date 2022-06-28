@@ -14,6 +14,7 @@ public class Point_R extends figure {
         this.y_coor = y_coor;
         this.radius = radius;
         this.color_RGB = color_RGB;
+        this.modify = 1;
     }
 
     public Point_R(Point_R other) {

@@ -7,7 +7,7 @@ import Graph_Folder.Node_G;
 import java.time.Instant;
 import java.util.LinkedList;
 
-public class Tree {
+public class Tree  {
 
 
     public Node_T superiorNode;
@@ -23,6 +23,12 @@ public class Tree {
         this.counterfeed = 0;
 
     }
+
+    //---------------------------------------------------------------------AVL
+    int max(int a, int b) {
+        return Math.max(a, b);
+    }
+
 
 
     //---------------------------------------------------------------------ADDNODE
@@ -85,6 +91,7 @@ public class Tree {
         return Predecessor;
     }
 
+
     private void changeNodes(Node_T final_node, Node_T erased_node){
 
         erased_node.id = final_node.id;
@@ -120,15 +127,18 @@ public class Tree {
 
     //----------------------------------------------------------------------SEARCH A RANGE
 
+    public void searchARange(int min, int max){
+        searchARange(superiorNode, min, max);
+    }
 
-    public void searchARange(Node_T node, int min, int max){
+    private void searchARange(Node_T node, int min, int max){
         if(node != null && node.timestamp > min && node.timestamp > max){
             searchARange(node.left, min, max);
 
         }else if(node != null && node.timestamp < max && node.timestamp < min){
             searchARange(node.right, min, max);
 
-        }else {
+        }else if(node != null){
             counterfeed++;
             System.out.println( node.id + ") " + node.name +" -> " +node.timestamp);
 

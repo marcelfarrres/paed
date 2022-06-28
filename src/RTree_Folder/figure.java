@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public abstract class figure {
     public rectangle_R parent;
+    public int modify;
 
 
     protected abstract Point_R getMinPoint();
@@ -16,4 +17,6 @@ public abstract class figure {
     protected abstract void searchByArea(rectangle_R area, RTree rtree);
 
     protected abstract void erasePoint(float xcoor, float ycoor);
+
+
 }

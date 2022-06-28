@@ -5,7 +5,7 @@ import Graph_Folder.Edge_G;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Node_T {
+public class Node_T implements TreePrinter.PrintableNode{
 
     public int id;
     public String name;
@@ -14,6 +14,9 @@ public class Node_T {
     public int timestamp;
     public Node_T left;
     public Node_T right;
+
+    //AVL NODE
+    public int height;
 
     public boolean visited;
 
@@ -29,5 +32,31 @@ public class Node_T {
         this.right = null;
 
         this.visited = false;
+
+        this.height = 1;
+    }
+
+
+    @Override
+    public TreePrinter.PrintableNode getLeft() {
+        if(left == null){
+            return null;
+        }else{
+            return left;
+        }
+    }
+
+    @Override
+    public TreePrinter.PrintableNode getRight() {
+        if(right == null){
+            return null;
+        }else{
+            return right;
+        }
+    }
+
+    @Override
+    public String getText() {
+        return Integer.toString(timestamp);
     }
 }
