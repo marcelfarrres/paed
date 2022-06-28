@@ -39,6 +39,8 @@ public class Table {
     }
 
     public Business searchBusiness(String name){
+
+
         return searchNode(getKey(name), null).business;
     }
 
@@ -53,7 +55,11 @@ public class Table {
             searchNode(key/2, node_ToReturn);
         }
 
-        return node_ToReturn;
+        if(node_ToReturn == null){
+            return new Node_TB(new Business("NOT FOUND", "0", 0), -1);
+        }else {
+            return node_ToReturn;
+        }
     }
 
     /**
