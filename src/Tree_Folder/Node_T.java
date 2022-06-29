@@ -16,7 +16,7 @@ public class Node_T implements TreePrinter.PrintableNode{
     public Node_T right;
 
     //AVL NODE
-    public int height;
+    private int height;
 
     public boolean visited;
 
@@ -59,4 +59,14 @@ public class Node_T implements TreePrinter.PrintableNode{
     public String getText() {
         return Integer.toString(timestamp);
     }
+
+    public int getHeight(){
+        return this.height;
+    }
+
+    public void setHeight(int height){
+        this.height = height;
+    }
+
+
 }

@@ -19,10 +19,10 @@ import java.util.*;
 public class Main  {
 
 
-    public static final String FILE_NAME_GRAPH = "FileXL";
+    public static final String FILE_NAME_GRAPH = "FileXS";
     public static final String FILE_NAME_TREE = "treeXXS";
-    private static final String FILE_NAME_TABLE = "tablesL";
-    private static final String FILE_NAME_RTREE = "rtreeXL";
+    private static final String FILE_NAME_TABLE = "tablesS";
+    private static final String FILE_NAME_RTREE = "rtreeXS";
 
     public static void main(String[] args) throws IOException {
 
@@ -49,37 +49,35 @@ public class Main  {
         long start_G = System.nanoTime();
         //----------------------------------------------initialize the graph
         ReadFile_G file_g = new ReadFile_G(FILE_NAME_GRAPH);
-        long end_G = System.nanoTime();
+        //long end_G = System.nanoTime();
         Graph graph = file_g.getGraph();
 
-
-        long start_T = System.nanoTime();
+        //long start_T = System.nanoTime();
         //----------------------------------------------initialize the tree
         ReadFile_T file_t = new ReadFile_T(FILE_NAME_TREE);
-        long end_T = System.nanoTime();
+        //long end_T = System.nanoTime();
         Tree tree = file_t.getTree();
         //TreePrinter.print(tree.superiorNode);
-        long start_R = System.nanoTime();
+        //long start_R = System.nanoTime();
         //----------------------------------------------initialize the AVLtree
         ReadFile_AVL_T file_avl_t = new ReadFile_AVL_T(FILE_NAME_TREE);
         AVLTree avlTree = file_avl_t.getTree();
         //TreePrinter.print(avlTree.superiorNode);
         //----------------------------------------------initialize the rtree
         ReadFile_R file_r = new ReadFile_R(FILE_NAME_RTREE);
-        long end_R = System.nanoTime();
+        //long end_R = System.nanoTime();
         RTree rtree =file_r.getRTree();
 
-        long start_TB = System.nanoTime();
+        //long start_TB = System.nanoTime();
         //----------------------------------------------initialize the table
         ReadFile_TB file_tb = new ReadFile_TB(FILE_NAME_TABLE);
-        long end_TB = System.nanoTime();
+        //long end_TB = System.nanoTime();
         Table table = file_tb.getTable();
 
-
-        int time_G =  (int) (end_G - start_G);
-        int time_T =  (int) (end_T - start_T);
-        int time_R =  (int) (end_R - start_R);
-        int time_TB =  (int) (end_TB - start_TB);
+        //int time_G =  (int) (end_G - start_G);
+        //int time_T =  (int) (end_T - start_T);
+        //int time_R =  (int) (end_R - start_R);
+        //int time_TB =  (int) (end_TB - start_TB);
 
         //System.out.println("GRAPH CREATION TIME: " + time_G/1000000 + "," + time_G%1000000 + " ms" + "\tFor the file: " + FILE_NAME_GRAPH);
         //System.out.println("TREE CREATION TIME: " + time_T/1000000 + "," + time_T%1000000 + " ms" + "\tFor the file: " + FILE_NAME_TREE);
@@ -88,9 +86,6 @@ public class Main  {
         //-------------------------------------------SCANNER FOR MAIN MENU
         System.out.println();
         Scanner scanner = new Scanner(System.in);
-
-
-
 
         int screen = 350;
 
@@ -211,8 +206,11 @@ public class Main  {
                                 tree.searchARange(timestamp_main_initial, timestamp_main_final);
 
                                 break;
-
                             case 'F':
+                                TreePrinter.print(tree.superiorNode);
+                                break;
+
+                            case 'G':
 
                                 DIY_printer_tree.printAddNodeAtTheTree();
 
@@ -228,7 +226,7 @@ public class Main  {
                                 System.out.println("\nSuccessfully added!\n");
 
                                 break;
-                            case 'G':
+                            case 'H':
 
                                 System.out.print("\nEnter the algorithm's identifier: ");
                                 eraseID = scanner.nextInt();
@@ -238,15 +236,15 @@ public class Main  {
                                 System.out.println("\nSuccessfully erased!\n");
 
                                 break;
-                            case 'H':
+                            case 'Y':
                                 avlTree.printTreeNodes();
                                 break;
-                            case 'Y':
+                            case 'J':
                                 System.out.print("\nEnter the timestamp to search for: ");
                                 timestamp_main = scanner.nextInt();
                                 avlTree.searchForNode(timestamp_main);
                                 break;
-                            case 'J':
+                            case 'K':
                                 System.out.print("\nEnter the timestamp to search for: [initial] ");
                                 timestamp_main_initial = scanner.nextInt();
                                 System.out.print("\nEnter the timestamp to search for: [final] ");
@@ -254,7 +252,12 @@ public class Main  {
                                 avlTree.searchARange(timestamp_main_initial, timestamp_main_final);
 
                                 break;
-                            case 'K':
+
+                            case 'L':
+                                TreePrinter.print(avlTree.superiorNode);
+
+                                break;
+                            case 'M':
                                 break;
 
                         }
