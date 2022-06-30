@@ -82,18 +82,13 @@ public class Tree  {
 
     private Node_T successor(Node_T Succesor){
         Succesor = Succesor.right;
-        while(Succesor.left != null){
-            Succesor = Succesor.left;
-        }
+        while(Succesor.left != null) { Succesor = Succesor.left; }
         return Succesor;
     }
 
     private Node_T predecessor(Node_T Predecessor){
         Predecessor = Predecessor.left;
-
-        while(Predecessor.right != null){
-            Predecessor = Predecessor.right;
-        }
+        while(Predecessor.right != null){ Predecessor = Predecessor.right; }
         return Predecessor;
     }
 

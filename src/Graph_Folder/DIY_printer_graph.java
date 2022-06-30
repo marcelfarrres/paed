@@ -44,10 +44,12 @@ public class DIY_printer_graph {
 
     public static void printNode(Node_G node){
 
-        System.out.println("    " + node.getId() + " - " + node.getName() + " (" + node.getAlias() + ")" );
-        System.out.print("    Interests: ");
-        for(String interest: node.getInterests()) System.out.print(" -" + interest);
-        System.out.println(" ");
+        if(node != null) {
+            System.out.println("    " + node.getId() + " - " + node.getName() + " (" + node.getAlias() + ")");
+            System.out.print("    Interests: ");
+            for (String interest : node.getInterests()) System.out.print(" -" + interest);
+            System.out.println(" ");
+        }
 
 
     }

@@ -15,7 +15,8 @@ public class Graph {
     Stack<Node_G> stack = new Stack<Node_G>();
 
 
-
+    long time1;
+    long time2;
 
     //constructor of the graph
     public Graph(int total_users) {
@@ -28,6 +29,8 @@ public class Graph {
 
         //initialize the list of nodes
         this.listNodes =new Node_G[maximun];
+        this.time1 = 0;
+        this.time2 = 0;
 
     }
 
@@ -52,8 +55,10 @@ public class Graph {
     }
 
     //DFS algorithms---------------------------------------------------------------------------------------------------------
+
     public void DFS(Node_G node) {
         //set the Node to visited using the id of itself in the array Visited
+
         if(!visited[node.getId()] ){
 
             //set the node to visited
@@ -87,6 +92,7 @@ public class Graph {
 
     //BFS algorithm------------------------------------------------------------------------------------------------------
     void BFS(Node_G node) {
+
         //create a linkedlist in order to store the nodes that will be analyzed in the future
         LinkedList<Node_G> queue = new LinkedList();
         queue.add(node);
@@ -119,7 +125,7 @@ public class Graph {
         for (Node_G node : listNodes){
             if(node != null) {
                 if (!visited[node.getId()]) {
-                    System.out.println("\n - - - - - New Circle found: - - - - - ");
+                    //System.out.println("\n - - - - - New Circle found: - - - - - ");
                     BFS(node);
                 }
             }

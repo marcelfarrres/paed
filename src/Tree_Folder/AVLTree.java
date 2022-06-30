@@ -32,17 +32,21 @@ public class AVLTree {
 
     private int getBalanceFactor(Node_T N) {
 
+        if(N == null){
+            return 0;
+        }
             return getHeight(N.right) - getHeight(N.left);
 
     }
 
 
     private Node_T rotateRight(Node_T node) {
+        //copy the left node to modify it after
         Node_T leftChild = node.left;
-
         node.left = leftChild.right;
+        //bring back node
         leftChild.right = node;
-
+        //update the height in the following order
         updateHeight(node);
         updateHeight(leftChild);
 
@@ -52,11 +56,12 @@ public class AVLTree {
 
 
     private Node_T rotateLeft(Node_T node) {
+        //copy the right node to modify it after
         Node_T rightChild = node.right;
-
         node.right = rightChild.left;
+        //bring back node
         rightChild.left = node;
-
+        //update the height in the following order
         updateHeight(node);
         updateHeight(rightChild);
 
